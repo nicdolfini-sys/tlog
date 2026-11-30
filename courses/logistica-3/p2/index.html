@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logística III — revisão da P2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;padding:0}
+img{max-width:100%}
+:root{
+  --bg:#FBF9F4; --surface:#FFFFFF; --ink:#26241F; --muted:#6B6558; --line:#E6E0D4;
+  --accent:#8A5A2E; --accent-soft:#F3E3CF; --accent-line:#DCB98A;
+  --blue:#DDE7F1; --blue-ink:#2B4C73;
+  --mint:#DEEFE4; --mint-ink:#2F7355;
+  --yellow:#FBF1CF; --yellow-ink:#87671A;
+  --lav:#F1EFE8; --lav-line:#DCD5C4;
+  --res:#8A5A2E; --ok:#2F7355; --bad:#B0413F;
+  --f-head:'Lora',Georgia,serif; --f-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C1A15; --surface:#26231C; --ink:#F1ECE1; --muted:#BBB09B; --line:#3A3527;
+  --accent:#E3B37E; --accent-soft:#3A2C1B; --accent-line:#5C4527;
+  --blue:#243447; --blue-ink:#B9D3F0;
+  --mint:#1E3830; --mint-ink:#8FD9BC;
+  --yellow:#3A3320; --yellow-ink:#E7CE8C;
+  --lav:#2A2720; --lav-line:#463F30;
+  --res:#E3B37E; --ok:#8FD9BC; --bad:#E79A97;
+  color-scheme: dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#1C1A15; --surface:#26231C; --ink:#F1ECE1; --muted:#BBB09B; --line:#3A3527;
+  --accent:#E3B37E; --accent-soft:#3A2C1B; --accent-line:#5C4527;
+  --blue:#243447; --blue-ink:#B9D3F0;
+  --mint:#1E3830; --mint-ink:#8FD9BC;
+  --yellow:#3A3320; --yellow-ink:#E7CE8C;
+  --lav:#2A2720; --lav-line:#463F30;
+  --res:#E3B37E; --ok:#8FD9BC; --bad:#E79A97;
+  color-scheme: dark;
+}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-head); font-size:17px; line-height:1.55}
+.page{max-width:980px; margin:0 auto; padding-inline:20px; padding-block:40px 100px}
+h1,h2,h3,h4{font-family:var(--f-head); text-wrap:balance; line-height:1.15; margin:0}
+p{margin:0 0 .7em; max-width:70ch}
+b{font-weight:600}
+
+.backlink{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-mono); font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:18px}
+.backlink:hover{color:var(--accent)}
+
+.hero{padding-block:12px 40px; border-bottom:1px solid var(--line); margin-bottom:40px}
+.eyebrow{display:inline-block; font-family:var(--f-mono); font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:7px 16px; border-radius:999px; margin-bottom:18px}
+h1.title{font-size:clamp(34px,6vw,54px); font-weight:700; letter-spacing:-.01em; margin-bottom:16px}
+.lead{color:var(--muted); font-size:19px; max-width:64ch; font-style:italic}
+.byline{margin-top:22px; font-size:15px; color:var(--muted); font-family:var(--f-mono)}
+
+.nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+.nav a{font-family:var(--f-mono); font-size:13px; padding:8px 14px; border-radius:8px; text-decoration:none; background:var(--surface); border:1px solid var(--line); color:var(--ink)}
+.nav a.hd{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+
+section.aula{margin-block:56px}
+.aula-h{display:flex; gap:18px; align-items:baseline; border-top:2px solid var(--ink); padding-top:14px; margin-bottom:26px}
+.aula-h .num{font-family:var(--f-mono); font-weight:700; font-size:44px; color:var(--accent); line-height:1}
+.aula-h h2{font-size:clamp(26px,4vw,34px); font-weight:700}
+.aula-h p{color:var(--muted); margin:4px 0 0; font-size:16px}
+
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:18px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+.card.wide{grid-column:1/-1}
+.card h4{font-size:17px; margin-bottom:8px; color:var(--accent)}
+.card p{font-size:15px; margin-bottom:.5em; color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+.card.blue{background:var(--blue)} .card.blue h4{color:var(--blue-ink)}
+.card.mint{background:var(--mint)} .card.mint h4{color:var(--mint-ink)}
+.card.yellow{background:var(--yellow)} .card.yellow h4{color:var(--yellow-ink)}
+.card.lav{background:var(--lav)}
+
+.f{font-family:var(--f-mono); font-size:15px}
+p.f{background:var(--lav); border:1px solid var(--lav-line); padding:10px 14px; border-radius:8px; display:block; margin:10px 0}
+.formula-box{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:14px}
+.formula-box .lbl{font-family:var(--f-mono); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+.formula-box .eq{font-family:var(--f-mono); font-size:19px; font-weight:600; color:var(--ink); margin-bottom:8px; overflow-x:auto}
+.formula-box .key{font-size:14px; color:var(--muted); line-height:1.5}
+
+table{width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px}
+th{text-align:left; background:var(--lav); padding:10px 12px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted)}
+td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto; margin-bottom:18px}
+
+.ex{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 26px 28px; margin-bottom:28px}
+.ex-h{display:flex; align-items:baseline; gap:14px; margin-bottom:16px; flex-wrap:wrap}
+.tag{font-family:var(--f-mono); font-weight:700; background:var(--accent); color:var(--bg); padding:3px 12px; border-radius:6px; font-size:15px}
+.ex-h h3{font-size:21px}
+.given{background:var(--lav); border-radius:10px; padding:14px 18px; margin-bottom:18px; font-size:15px; color:var(--muted)}
+
+.steps{list-style:none; margin:0; padding:0; display:grid; gap:20px}
+.step{padding-top:18px; border-top:1px dashed var(--line)}
+.step:first-child{border-top:0; padding-top:0}
+.step h5{font-size:16px; margin-bottom:8px; display:flex; gap:10px; align-items:baseline}
+.n{font-family:var(--f-mono); font-size:13px; color:var(--bg); background:var(--ink); border-radius:50%; width:24px; height:24px; display:inline-grid; place-items:center; flex:none}
+.step .eq{font-family:var(--f-mono); font-size:15.5px; background:var(--lav); border:1px solid var(--lav-line); border-radius:6px; padding:10px 12px; margin:8px 0; line-height:1.8; overflow-x:auto}
+.res{color:var(--res); font-weight:700}
+.fref{font-family:var(--f-mono); font-size:12.5px; color:var(--accent); background:var(--accent-soft); display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:2px}
+
+.result{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:20px; padding:14px 18px; border:2px solid var(--accent); border-radius:10px; background:var(--accent-soft)}
+.result span{font-family:var(--f-mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.result b{font-family:var(--f-mono); font-size:20px; color:var(--accent)}
+.result.ok{border-color:var(--ok); background:transparent}
+.result.ok span,.result.ok b{color:var(--ok)}
+.result.bad{border-color:var(--bad)}
+.result.bad span,.result.bad b{color:var(--bad)}
+
+.qa{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px}
+.qa .q{font-weight:600; font-size:16px; margin-bottom:10px; color:var(--accent)}
+.qa .a{font-size:15px; color:var(--ink)}
+.qa .a p{margin-bottom:.6em}
+.qa .a ul{margin:.3em 0 .6em; padding-left:20px}
+.qa .a li{margin-bottom:.3em}
+
+.provahead{background:var(--ink); color:var(--bg); border-radius:16px; padding:26px 28px; margin-bottom:26px}
+.provahead p{color:var(--bg); opacity:.75; margin:0; font-size:14px; font-family:var(--f-mono)}
+.provahead h3{font-size:24px; margin-top:4px}
+
+.tip{font-size:14px; color:var(--muted); border-left:3px solid var(--line); padding-left:12px; margin-top:12px}
+.foot{margin-top:60px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+.foot a{color:var(--accent)}
+
+@media (max-width:760px){
+  .aula-h{flex-direction:column; gap:6px}
+  .ex{padding:18px}
+}
+
+/* ---- P2: peças interativas (mesma paleta da P1) ---- */
+.toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 0}
+.toolbar button,.btn{font-family:var(--f-mono); font-size:13px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.toolbar button:hover,.btn:hover{border-color:var(--accent); color:var(--accent)}
+details.sol{margin-top:14px; border:1px dashed var(--accent-line); border-radius:12px; background:transparent}
+details.sol>summary{cursor:pointer; list-style:none; font-family:var(--f-mono); font-size:13px; font-weight:600; color:var(--accent); padding:12px 16px; user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ "; display:inline-block; transition:transform .15s}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{background:var(--accent-soft); border-radius:12px}
+details.sol .sol-in{padding:4px 18px 18px}
+.card.peach{background:var(--accent-soft)} .card.peach h4{color:var(--accent)}
+
+/* abas (ciclo de vida, perspectivas) */
+.tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.tabs button{font-family:var(--f-mono); font-size:13px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+.tabpanel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:18px}
+.tabpanel h4{color:var(--accent); font-size:17px; margin-bottom:8px}
+.tabpanel p{font-size:15px}
+.tabpanel ul{margin:.2em 0 .4em; padding-left:20px; font-size:15px}
+
+/* curva do ciclo de vida */
+.plc{width:100%; height:auto; display:block; margin:6px 0 14px}
+.plc .ax{stroke:var(--muted); stroke-width:1.2; fill:none}
+.plc .curve{stroke:var(--accent); stroke-width:3; fill:none}
+.plc .profit{stroke:var(--blue-ink); stroke-width:2; fill:none; stroke-dasharray:6 5}
+.plc .band{fill:transparent; cursor:pointer}
+.plc .band.on{fill:var(--accent-soft)}
+.plc text{font-family:var(--f-mono); font-size:12px; fill:var(--muted)}
+.plc text.lab{fill:var(--ink); font-weight:600}
+
+/* matriz BCG interativa */
+.lab-box{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:22px}
+.lab-box .lbl{font-family:var(--f-mono); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.ctrls{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 18px; margin-bottom:12px}
+.ctrls label{font-family:var(--f-mono); font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px}
+.ctrls label b{color:var(--ink)}
+.ctrls input[type=range]{width:100%; accent-color:var(--accent)}
+.ctrls input[type=number]{font-family:var(--f-mono); font-size:15px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); width:100%}
+.bcg{width:100%; height:auto; display:block}
+.bcg .q-st{fill:var(--yellow)} .bcg .q-qm{fill:var(--blue)} .bcg .q-cow{fill:var(--mint)} .bcg .q-dog{fill:var(--lav)}
+.bcg .qlab{font-family:var(--f-head); font-weight:700; font-size:15px}
+.bcg .qlab.st{fill:var(--yellow-ink)} .bcg .qlab.qm{fill:var(--blue-ink)} .bcg .qlab.cow{fill:var(--mint-ink)} .bcg .qlab.dog{fill:var(--muted)}
+.bcg .grid{stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4}
+.bcg .frame{fill:none; stroke:var(--line)}
+.bcg .tick{font-family:var(--f-mono); font-size:11px; fill:var(--muted)}
+.bcg .axt{font-family:var(--f-mono); font-size:12px; fill:var(--ink); font-weight:600}
+.bcg circle.b{fill:var(--accent); fill-opacity:.78; stroke:var(--surface); stroke-width:2; cursor:pointer}
+.bcg circle.b.sel{stroke:var(--ink); stroke-width:3}
+.bcg text.bl{font-family:var(--f-mono); font-size:11.5px; fill:var(--ink); pointer-events:none; paint-order:stroke; stroke:var(--surface); stroke-width:3px}
+.readout{font-size:15px; background:var(--lav); border:1px solid var(--lav-line); border-radius:10px; padding:12px 16px; margin-top:10px; min-height:48px}
+.chip{display:inline-block; font-family:var(--f-mono); font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px}
+.chip.st{background:var(--yellow); color:var(--yellow-ink)} .chip.qm{background:var(--blue); color:var(--blue-ink)}
+.chip.cow{background:var(--mint); color:var(--mint-ink)} .chip.dog{background:var(--lav); color:var(--muted); border:1px solid var(--lav-line)}
+tr.win td{background:var(--accent-soft); font-weight:600}
+td.num,th.num{text-align:right; font-family:var(--f-mono); font-size:14px}
+
+/* quiz */
+.quiz{display:grid; gap:12px}
+.qz{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.qz p{font-size:15px; margin-bottom:10px}
+.qz .opts{display:flex; flex-wrap:wrap; gap:6px}
+.qz .opts button{font-family:var(--f-mono); font-size:13px; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer}
+.qz .opts button.right{background:var(--mint); border-color:var(--ok); color:var(--mint-ink)}
+.qz .opts button.wrong{background:transparent; border-color:var(--bad); color:var(--bad); text-decoration:line-through}
+.qz .fb{font-size:14px; color:var(--muted); margin-top:10px; display:none}
+.qz.done .fb{display:block}
+.score{font-family:var(--f-mono); font-size:14px; color:var(--accent); margin-top:6px}
+
+/* fluxo de canais (BomFrio) */
+.flow{width:100%; height:auto; display:block; margin:8px 0 14px}
+.flow rect{fill:var(--surface); stroke:var(--ink); stroke-width:1.3; rx:6}
+.flow rect.hl{fill:var(--accent-soft); stroke:var(--accent)}
+.flow .zone{fill:none; stroke:var(--muted); stroke-dasharray:5 4}
+.flow text{font-family:var(--f-mono); font-size:11.5px; fill:var(--ink)}
+.flow text.cap{fill:var(--muted); font-size:11px}
+.flow path{stroke:var(--ink); stroke-width:1.3; fill:none; marker-end:url(#arr)}
+
+.ponte{display:flex; gap:14px; align-items:center; flex-wrap:wrap; background:var(--blue); border-radius:14px; padding:16px 20px; margin-bottom:18px}
+.ponte p{margin:0; font-size:15px; color:var(--blue-ink)}
+.ponte a{color:var(--blue-ink); font-weight:600}
+.tip a{color:var(--accent)}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.cards.c2{grid-template-columns:1fr}}
+.ctrls label span{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+
+<a class="backlink" href="../">&larr; revisão da P1</a>
+
+<header class="hero">
+  <p class="eyebrow">UFSC Joinville · EMB 5934 · Profa. Elisete Santos da Silva Zagheni</p>
+  <h1 class="title">Logística III — revisão da P2</h1>
+  <p class="lead">A continuação da P1: canais de distribuição a fundo (com o caso BomFrio), distribuição física, ciclo de vida do produto, matriz BCG, estratégias da cadeia de suprimentos, operadores logísticos, marketing × logística e Balanced Scorecard. Teoria explicada do zero e todos os casos e atividades das aulas resolvidos passo a passo.</p>
+  <p class="byline">Novembro de 2026 · continuação da <a href="../" style="color:var(--accent)">revisão da P1</a></p>
+  <nav class="nav">
+    <a class="hd" href="#canais">1 · Canais de distribuição</a>
+    <a class="hd" href="#distribuicao">2 · Distribuição física</a>
+    <a class="hd" href="#ciclo">3 · Ciclo de vida do produto</a>
+    <a class="hd" href="#bcg">4 · Matriz BCG</a>
+    <a class="hd" href="#estrategias">5 · Estratégias de GCS</a>
+    <a class="hd" href="#operadores">6 · Operadores logísticos</a>
+    <a class="hd" href="#marketing">7 · Marketing × logística</a>
+    <a class="hd" href="#bsc">8 · Balanced Scorecard</a>
+    <a href="#ex-bcg">Exercícios · BCG</a>
+    <a href="#ex-ciclo">Exercício · Ciclo de vida</a>
+    <a href="#ex-operadores">Exercícios · Operadores</a>
+    <a href="#bomfrio">Caso BomFrio</a>
+    <a href="#discussao">Questões de discussão</a>
+    <a href="#quiz">Teste rápido</a>
+  </nav>
+</header>
+
+<section class="aula" id="comeca">
+  <div class="cards">
+    <div class="card blue"><h4>Como usar esta página</h4><p>Cada exercício traz o enunciado e a resolução <b>escondida</b>. Tente no papel antes de abrir e depois compare passo a passo. As caixas interativas (matriz BCG, ponderação dos operadores, frota) deixam você mexer nos números para ver o que muda.</p></div>
+    <div class="card yellow"><h4>O que mudou em relação à P1</h4><p>A P2 é mais <b>conceitual e estratégica</b>. Só três assuntos têm conta: matriz BCG (classificar produtos), ponderação linear (escolher operador) e economia da terceirização. O resto cobra definição, exemplo e justificativa.</p></div>
+    <div class="card mint"><h4>A regra de ouro</h4><p>Em toda questão de discussão, feche com o <b>trade-off</b>: custo × nível de serviço, eficiência × resiliência, controle × flexibilidade. É o fio que liga todos os temas desta prova.</p></div>
+  </div>
+  <div class="toolbar"><button type="button" id="abrir">Abrir todas as resoluções</button><button type="button" id="fechar">Fechar todas</button></div>
+</section>
+
+<!-- ============ 1. CANAIS ============ -->
+<section class="aula" id="canais">
+  <div class="aula-h"><span class="num">1</span><div><h2>Canais de distribuição</h2><p>Quem leva o produto do fabricante ao consumidor, como se desenha um canal e quando vale a pena encurtá-lo.</p></div></div>
+
+  <div class="ponte"><p>A definição, os quatro canais típicos, objetivos e funções, os tipos (vertical, híbrido, múltiplo) e a diferença entre canal e distribuição física já estão explicados na <a href="../#canais">seção 3 da revisão da P1</a>. Aqui vem o resumo e o que o capítulo do Novaes acrescenta: propriedades em detalhe, as seis etapas aplicadas, encurtamento e o caso BomFrio.</p></div>
+
+  <div class="cards">
+    <div class="card wide">
+      <h4>Em uma frase</h4>
+      <p><b>Distribuição física</b> = os processos operacionais (estocagem, transporte, controle) que levam o produto do fabricante ao consumidor final. <b>Canal de distribuição</b> = o conjunto de organizações independentes que participam disso para o produto estar disponível no <u>lugar adequado</u>, no <u>tempo certo</u> e no <u>nível de serviço desejado</u>. O projeto do canal <b>condiciona</b> os processos logísticos e <b>determina</b> a estrutura da rede (quantos agentes, onde ficam os CDs, que equipamentos e modais, que serviços de apoio).</p>
+    </div>
+  </div>
+
+  <h4 style="margin:26px 0 10px">Propriedades: comprimento e amplitude</h4>
+  <div class="cards">
+    <div class="card blue"><h4>Comprimento (extensão)</h4><p>Número de intermediários entre o fabricante e o consumidor final.</p><p><b>Nível zero</b>: venda direta, sem intermediário (Avon, venda porta a porta, catálogo).<br><b>Nível 1</b>: um intermediário, normalmente o varejista (Extra).<br><b>Nível 2</b>: atacadista + varejista (mercadinho do bairro).<br><b>Nível 3</b>: atacadista + atacadista especializado + varejista.</p></div>
+    <div class="card blue"><h4>Amplitude (largura)</h4><p>Quantos distribuidores cobrem cada região. Depende do tipo de produto.</p><p><b>Exclusiva</b> (amplitude unitária): um único distribuidor por região. Produtos especiais, em que o comprador vai atrás da marca (Rolex, Mont Blanc).<br><b>Seletiva</b> (múltipla, controlada): alguns distribuidores escolhidos. Produtos que envolvem pesquisa antes da compra (automóveis, eletrodomésticos).<br><b>Intensiva</b> (múltipla, aberta): o maior número possível de pontos. Produtos de consumo frequente e baixo valor (sabonete, refrigerante).</p></div>
+  </div>
+  <p class="tip">Ligação com o tipo de produto (Bucklin): <b>consumo frequente</b> → intensiva · <b>compra com pesquisa</b> → seletiva · <b>produtos especiais</b> → exclusiva.</p>
+
+  <h4 style="margin:26px 0 10px">Canais de marketing: bens de consumo × industriais</h4>
+  <div class="cards">
+    <div class="card"><h4>Bens de consumo</h4><p>Nível zero: fabricante → consumidor. Nível 1: fabricante → varejista → consumidor. Nível 2: + atacadista. Nível 3: + atacadista especializado.</p></div>
+    <div class="card"><h4>Bens industriais</h4><p>Nível zero: fabricante → cliente industrial. Nível 1: via distribuidores industriais. Nível 2: representante do fabricante + distribuidor industrial. Nível 3: divisão de vendas do fabricante + distribuidor industrial.</p></div>
+  </div>
+
+  <h4 style="margin:26px 0 10px">As seis etapas para definir um canal</h4>
+  <ol class="steps">
+    <li class="step"><h5><span class="n">1</span>Segmentos homogêneos de clientes (foco no cliente)</h5><p>Agrupar clientes com necessidades parecidas e definir um canal para cada grupo. Exemplo do slide: refinaria → distribuidora → canal 1 (caminhões → postos) e canal 2 (oleodutos → indústrias, termelétricas).</p></li>
+    <li class="step"><h5><span class="n">2</span>Identificar e priorizar as funções logísticas</h5><p>As oito funções típicas: <b>informações sobre o produto</b>, <b>customização</b>, <b>afirmação da qualidade</b> (garantia normal × explícita, ex.: indústria química vendendo para alimentos × farmacêutica), <b>tamanho do lote</b>, <b>variedade</b> (ex.: voltagens diferentes), <b>disponibilidade</b> (ex.: remédio 24 h), <b>serviços de pós-venda</b> e <b>serviços logísticos</b> (transporte, armazenagem, manuseio, informação).</p></li>
+    <li class="step"><h5><span class="n">3</span>Benchmarking preliminar</h5><p>Confrontar o projeto (agentes e funções) com as melhores práticas dos concorrentes e verificar se atende aos requisitos dos clientes.</p></li>
+    <li class="step"><h5><span class="n">4</span>Revisão do projeto</h5><p>Ajustar as etapas 1 e 2 com o resultado do benchmarking, mantendo o nível de serviço.</p></li>
+    <li class="step"><h5><span class="n">5</span>Custos e benefícios</h5><p>Medir custos, investimentos e mercados atendidos por cada alternativa e escolher a estrutura de <b>mínimo custo</b> e <b>máxima satisfação</b> do cliente final.</p></li>
+    <li class="step"><h5><span class="n">6</span>Integração com as atividades atuais</h5><p>Encaixar a nova estrutura nas atividades logísticas que a empresa já tem. Aqui pesam os fatores de longo prazo: mudar canais depois é caro e de consequências imprevisíveis.</p></li>
+  </ol>
+
+  <h4 style="margin:26px 0 10px">Encurtamento dos canais</h4>
+  <p>A tecnologia da informação (EDI, sistemas de pedidos de múltiplos clientes, logística de entrega rápida) permite ao fabricante falar direto com o varejista, revendo o papel do distribuidor ou até eliminando o CD intermediário. Isso tende a reduzir custos para os dois lados, mas tem limites.</p>
+  <div class="cards">
+    <div class="card yellow"><h4>Problemas e restrições</h4><p><b>Custo proibitivo</b> para atender pequenos clientes dispersos em regiões distantes sem distribuidor · necessidade de <b>investir em infraestrutura</b> de distribuição para manter o nível de serviço · encurtar só entre fabricante e grandes varejistas reduz a competitividade dos <b>pequenos varejistas</b>, que dependem dos distribuidores e podem ser eliminados, deixando o fabricante refém de poucos compradores com grande poder de barganha.</p></div>
+    <div class="card mint"><h4>Solução proposta</h4><p>Fabricantes e varejistas devem formar <b>parcerias confiáveis e duradouras</b> com atacadistas e distribuidores, reestruturando as operações desses intermediários para oferecer serviços mais avançados de informação e resposta rápida, em vez de simplesmente cortá-los.</p></div>
+  </div>
+
+  <h4 style="margin:26px 0 10px">Varejo e atacado</h4>
+  <div class="cards">
+    <div class="card"><h4>Varejo</h4><p><b>Lojas</b> por nível de serviço: autosserviço, autoatendimento, serviço limitado, serviço completo. Tipos: especialidade, departamentos, supermercado, conveniência, farmácia, desconto, ultradesconto, <i>off-price</i>, superloja/hipermercado, showroom por catálogo. <b>Sem loja</b>: venda direta, marketing direto, máquinas automáticas, serviço de compra. <b>Corporativo</b>: rede corporativa, rede voluntária, cooperativa de varejo, cooperativa de consumidores, franquia, conglomerado.</p></div>
+    <div class="card"><h4>Atacado</h4><p><b>Atacadistas comerciais</b> (compram a mercadoria): de serviço completo (estoque, força de vendas, crédito, entrega) ou limitado (pegue-e-leve, volantes, intermediários, abastecedores, cooperativas de produtores, mala direta). <b>Corretores e agentes</b>: não assumem a posse, ganham comissão de 2 a 6%. <b>Filiais e escritórios</b> do fabricante ou varejista. <b>Especializados</b>: cooperativas agrícolas, terminais de petróleo, leilões.</p></div>
+  </div>
+</section>
+
+<!-- ============ 2. DISTRIBUIÇÃO FÍSICA ============ -->
+<section class="aula" id="distribuicao">
+  <div class="aula-h"><span class="num">2</span><div><h2>Distribuição física</h2><p>O que é, por que importa e quantos veículos a frota precisa ter.</p></div></div>
+
+  <div class="ponte"><p>Tempo de ciclo, custos do "um para um", tempo de ciclo do "um para muitos" e o modelo de transportes (portos × lojas de areia) estão explicados e resolvidos na <a href="../#distribuicao">revisão da P1</a> e nos <a href="../#ex-distribuicao">exercícios de distribuição física</a>. A planilha "um para um e um para muitos" e o "Problema de distribuição física" da pasta da P2 são <b>exatamente</b> esses exercícios. Aqui entra o que ainda não tinha sido visto.</p></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>Definição (Novaes)</h4><p>Distribuição física são os <b>processos operacionais e de controle</b> que permitem transferir os produtos desde o ponto de fabricação até o ponto em que a mercadoria é finalmente entregue ao consumidor. É a logística de <b>saída</b> (<i>outbound</i>), oposta à logística de suprimentos (<i>inbound</i>). No glossário em inglês, <i>physical distribution</i> inclui transporte, armazenagem, controle de estoque, movimentação, administração de pedidos, localização, embalagem industrial, processamento de dados e a rede de comunicação, e também o retorno de mercadorias ao fabricante.</p></div>
+    <div class="card"><h4>Por que ganhou destaque</h4><p><b>Custo crescente do dinheiro</b>: força a reduzir estoques e agilizar manuseio e transporte. <b>Diversificação da produção</b>: muda a forma de comercializar e distribuir.</p></div>
+    <div class="card"><h4>Componentes do sistema</h4><p>Instalações fixas (CDs, armazéns) · estoques · veículos · informações · hardware e software · custos · pessoal.</p></div>
+    <div class="card"><h4>Movimentos da cadeia (TICs e PRRs)</h4><p>ECR, QR, CRP, VMI, RMI, CPFR, JIT II, CRM, EDI, código de barras, RFID. Todos buscam <b>compartilhar informação</b> para otimizar os fluxos físicos (menos deslocamento, mais consolidação).</p></div>
+  </div>
+
+  <h4 style="margin:26px 0 10px">Número de zonas, periodicidade e frota necessária</h4>
+  <p>A região atendida é dividida em <b>zonas de entrega</b>, cada uma atendida por um veículo com periodicidade fixa (zona 1 toda segunda, zona 2 toda terça…). Entregas mais frequentes agradam o cliente; entregas mais espaçadas permitem carregamentos maiores e custam menos. Esse é o trade-off da periodicidade.</p>
+  <div class="formula-box">
+    <div class="lbl">Número de zonas</div>
+    <div class="eq">m = N / q</div>
+    <div class="key">N = total de pontos a visitar no período t · q = paradas (visitas) por roteiro · m = número de zonas = número de roteiros diferentes no período</div>
+  </div>
+  <div class="formula-box">
+    <div class="lbl">Roteiros que um veículo faz no período e frota necessária</div>
+    <div class="eq">roteiros por veículo = n<sub>R</sub> × T × (t/7) &nbsp;&nbsp;→&nbsp;&nbsp; n<sub>v</sub> = m / [n<sub>R</sub> × T × (t/7)]</div>
+    <div class="key">n<sub>R</sub> = roteiros por dia por veículo · T = dias úteis por semana (normalmente 6) · t = intervalo entre visitas em dias (diária t = 1, semanal t = 7) · n<sub>v</sub> = veículos na frota. Com atendimento <b>diário</b> a fórmula fica n<sub>v</sub> = m / n<sub>R</sub>.</div>
+  </div>
+
+  <div class="lab-box" id="frota">
+    <div class="lbl">Calculadora: zonas e frota</div>
+    <div class="ctrls">
+      <label><span>N · pontos visitados no período</span><input type="number" id="fN" value="600" min="1"></label>
+      <label><span>q · paradas por roteiro</span><input type="number" id="fq" value="25" min="1"></label>
+      <label><span>n<sub>R</sub> · roteiros/dia por veículo</span><input type="number" id="fnR" value="1" min="1"></label>
+      <label><span>T · dias úteis por semana</span><input type="number" id="fT" value="6" min="1" max="7"></label>
+      <label><span>t · intervalo entre visitas (dias)</span><input type="number" id="ft" value="7" min="1"></label>
+    </div>
+    <div class="readout" id="fOut"></div>
+    <p class="tip">Os números iniciais são só para mexer (o slide diz "ver exemplo de aplicação" sem dar os dados). Teste: passe t de 7 para 14 (visitas quinzenais) e veja a frota cair pela metade; volte para 7 e dobre q (roteiros mais longos) e veja o mesmo efeito.</p>
+  </div>
+
+  <h4 style="margin:26px 0 10px">Fatores que influenciam cada sistema</h4>
+  <div class="cards">
+    <div class="card blue"><h4>"Um para um" (14 fatores)</h4><p>Distância origem–destino · velocidade operacional · tempo de carga e descarga · tempo porta a porta · quantidade ou volume · <b>disponibilidade de carga de retorno</b> · densidade da carga · dimensões e morfologia · valor unitário · acondicionamento · fragilidade · periculosidade · compatibilidade entre produtos · custo total.</p></div>
+    <div class="card blue"><h4>"Um para muitos" (15 fatores)</h4><p>Divisão em zonas/bolsões · distância CD–bolsão · velocidades V<sub>1</sub> e V<sub>2</sub> · tempo de parada por cliente · tempo de ciclo · <b>frequência das visitas</b> · quantidade por cliente · densidade da carga · dimensões e morfologia · valor unitário · acondicionamento · fragilidade · periculosidade · compatibilidade · custo global.</p></div>
+  </div>
+  <p class="tip">Os dois últimos blocos (densidade, dimensões, valor, acondicionamento, fragilidade, periculosidade, compatibilidade, custo) são comuns aos dois sistemas. O que é exclusivo do "um para um" é a <b>carga de retorno</b>; do "um para muitos" são <b>zonas, tempo de parada e frequência</b>. Bom jeito de decorar.</p>
+</section>
+
+<!-- ============ 3. CICLO DE VIDA ============ -->
+<section class="aula" id="ciclo">
+  <div class="aula-h"><span class="num">3</span><div><h2>Logística e ciclo de vida do produto</h2><p>A logística muda de prioridade conforme o produto nasce, cresce, amadurece e morre.</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>A ideia central</h4><p>Todo produto passa por fases ao longo do tempo: <b>desenvolvimento, introdução, crescimento, maturidade e declínio</b>. A relação entre ciclo de vida e logística é intrínseca e estratégica: a logística não é só operação, é uma ferramenta que <b>se adapta a cada fase</b> para garantir eficiência, minimizar custos e maximizar a lucratividade. Resumo: na introdução manda a <b>agilidade</b>, no crescimento a <b>escala</b>, na maturidade o <b>custo</b> e no declínio a <b>logística reversa e a liquidação</b>.</p></div>
+  </div>
+
+  <p style="font-size:15px; color:var(--muted)">Clique numa fase da curva (ou nos botões) para ver o que a logística faz nela.</p>
+  <svg class="plc" viewBox="0 0 760 280" role="img" aria-label="Curva do ciclo de vida do produto com cinco fases">
+    <g id="plcBands"></g>
+    <path class="ax" d="M40 220 H740 M40 220 V20"/>
+    <path class="curve" d="M40 218 C 120 218, 150 214, 190 205 C 250 190, 280 120, 340 80 C 400 45, 470 40, 540 52 C 610 66, 660 130, 735 190"/>
+    <path class="profit" d="M40 220 C 110 236, 170 242, 200 236 C 260 220, 300 140, 350 110 C 410 80, 470 90, 540 110 C 600 130, 660 190, 735 228"/>
+    <text x="46" y="16">vendas</text>
+    <text x="740" y="276" text-anchor="end">tempo →</text>
+    <text x="560" y="40" class="lab">vendas</text>
+    <text x="580" y="120" style="fill:var(--blue-ink)">lucro</text>
+  </svg>
+  <div class="tabs" id="plcTabs" role="tablist"></div>
+  <div class="tabpanel" id="plcPanel" role="tabpanel"></div>
+
+  <div class="cards">
+    <div class="card lav wide"><h4>Impacto estratégico da integração</h4><p>Gerir a logística alinhada ao ciclo de vida permite <b>tomar decisões antecipadas</b> (aumentar capacidade antes do crescimento, montar a logística reversa antes do declínio), <b>ganhar vantagem competitiva</b> (disponibilidade e satisfação do cliente) e <b>maximizar a lucratividade</b> (capital de giro, custos operacionais, menos perdas).</p></div>
+  </div>
+  <p class="tip">O artigo da Colméia Confecções (moda feminina, Ceará) mostra isso com números: quem vende a maior parte do lote no declínio, com preço rebaixado, perde dinheiro. Resolvido no <a href="#ex-ciclo">exercício do ciclo de vida</a>.</p>
+</section>
+
+<!-- ============ 4. BCG ============ -->
+<section class="aula" id="bcg">
+  <div class="aula-h"><span class="num">4</span><div><h2>Matriz BCG</h2><p>Matriz crescimento × participação de mercado: onde investir, onde colher, o que abandonar.</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>A ideia central</h4><p>Criada pelo Boston Consulting Group (Bruce Henderson, 1970), classifica cada produto ou unidade de negócio por dois eixos: <b>taxa de crescimento do mercado</b> (vertical: atratividade do mercado, e também a necessidade de investimento) e <b>participação relativa de mercado</b> (horizontal: força competitiva, e também a geração de caixa). Serve para equilibrar o portfólio: o caixa das vacas financia as estrelas e as interrogações promissoras.</p></div>
+  </div>
+
+  <div class="cards c2">
+    <div class="card yellow"><h4>★ Estrela</h4><p><b>Alto crescimento, alta participação.</b> Grande potencial, mas exige altos investimentos para acompanhar o mercado. Geram muito caixa e consomem muito. Quando o mercado desacelera, viram vacas leiteiras.<br><b>Estratégia:</b> construir / manter a liderança.</p></div>
+    <div class="card blue"><h4>? Ponto de interrogação</h4><p><b>Alto crescimento, baixa participação.</b> Mercado atraente, mas o produto ainda não conquistou espaço. Pode virar estrela ou abacaxi. Grandes investimentos e maiores riscos.<br><b>Estratégia:</b> construir (se promissor) ou abandonar.</p></div>
+    <div class="card mint"><h4>$ Vaca leiteira</h4><p><b>Baixo crescimento, alta participação.</b> Mercado maduro, baixo potencial de crescimento, mas <b>gera caixa</b> com pouco investimento.<br><b>Estratégia:</b> manter (vaca forte) ou colher (vaca enfraquecendo).</p></div>
+    <div class="card lav"><h4>✕ Abacaxi (cão)</h4><p><b>Baixo crescimento, baixa participação.</b> Atratividade reduzida, sem potencial. Pode até dar lucro pequeno, mas prende recursos.<br><b>Estratégia:</b> colher ou abandonar (retirar do mercado).</p></div>
+  </div>
+
+  <div class="formula-box">
+    <div class="lbl">Participação relativa de mercado (eixo horizontal)</div>
+    <div class="eq">PRM = vendas da empresa / vendas do maior concorrente</div>
+    <div class="key">Se a empresa <b>é</b> a líder, divide-se pelo segundo colocado e o resultado fica acima de 1. Corte usual: PRM = 1,0 (acima = alta participação). No eixo vertical, o corte usual é 10% a.a. de crescimento do mercado, ou a média do portfólio. Quando o exercício só dá a participação em %, use-a direto com um corte coerente (por exemplo, a média dos produtos).</div>
+  </div>
+  <div class="formula-box">
+    <div class="lbl">As quatro estratégias (verbos que o enunciado pede)</div>
+    <div class="eq">Construir · Manter · Colher · Abandonar</div>
+    <div class="key"><b>Construir</b>: investir para ganhar participação (interrogação promissora, estrela) · <b>Manter</b>: preservar a posição (vaca forte, estrela madura) · <b>Colher</b>: cortar investimento e tirar o máximo de caixa no curto prazo (vaca fraca, abacaxi lucrativo, interrogação sem futuro) · <b>Abandonar</b>: vender ou liquidar e liberar recursos (abacaxi, interrogação sem chance).</div>
+  </div>
+  <p class="tip">Ligação com o ciclo de vida: interrogação ≈ introdução, estrela ≈ crescimento, vaca ≈ maturidade, abacaxi ≈ declínio. Não é regra absoluta, mas ajuda muito na hora de justificar.</p>
+  <p class="tip"><b>Atividade em dupla do slide</b> ("pense numa empresa com as quatro categorias"): escolha uma empresa da lista (Nestlé, Natura, Coca-Cola, McDonald's…) e, para cada categoria, cite um produto e <b>justifique pelos dois eixos</b> (o mercado dele cresce? a marca lidera?). A classificação é sua, o que conta é a justificativa.</p>
+</section>
+
+<!-- ============ 5. ESTRATÉGIAS ============ -->
+<section class="aula" id="estrategias">
+  <div class="aula-h"><span class="num">5</span><div><h2>Estratégias de gestão da cadeia de suprimentos</h2><p>Os modelos de estratégia de GCS, com exemplos e o que há de novo em cada um.</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>Por que uma estratégia de cadeia</h4><p>Uma estrutura de GCS bem definida otimiza processos, aumenta a eficiência e <b>alinha as operações com os objetivos do negócio</b> (crescimento, lucratividade, satisfação do cliente, sustentabilidade). Não existe estratégia "melhor": cada uma serve a um tipo de demanda e de produto.</p></div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Estratégia</th><th>Ideia</th><th>Quando usar</th><th>Exemplo</th></tr>
+    <tr><td><b>Orientada pela demanda</b> (on-demand)</td><td>Produção e estoque alinhados à procura real, em tempo real, com previsão precisa e logística responsiva (make-to-order, ship-from-store, micro-fulfillment, dark stores).</td><td>Demanda imprevisível: eletrônicos de consumo, varejo.</td><td>McDonald's ajusta menu e ingredientes por dados de venda local.</td></tr>
+    <tr><td><b>Ágil</b></td><td>Adaptabilidade e resposta rápida a mudanças súbitas de demanda ou oferta. Flexibilidade na produção, no fornecimento e na distribuição.</td><td>Produtos de moda, ciclo curto, alta volatilidade.</td><td>Zara (novos modelos na loja em semanas), Nike (DTC, hubs regionais), Apple.</td></tr>
+    <tr><td><b>Lean / integrada</b></td><td>Eficiência de custo e eliminação de desperdício: JIT, estoques mínimos, fluxo puxado, kaizen.</td><td>Demanda estável: automotivo, bens de consumo embalados, eletrônicos.</td><td>Sistema Toyota de Produção; Siemens ("Digital Lean").</td></tr>
+    <tr><td><b>Circular</b></td><td>Ciclo fechado: reciclagem, reutilização, remanufatura; produtos projetados para desmontar e voltar.</td><td>Empresas com metas de sustentabilidade e pressão regulatória.</td><td>IKEA (recompra de móveis), Philips ("Lighting as a Service"), Gerdau (sucata), Natura, Meu Copo Eco (Florianópolis).</td></tr>
+    <tr><td><b>Resiliente</b></td><td>Resistir a interrupções: estoque de segurança, multisourcing, diversificação geográfica, planos de contingência; híbrido entre <i>just in time</i> e <i>just in case</i>.</td><td>Itens críticos, cenário de risco (pandemia, geopolítica).</td><td>Farmacêuticas na pandemia; Apple (vários fornecedores por peça); Unilever.</td></tr>
+    <tr><td><b>Colaborativa</b></td><td>Compartilhar informação entre fornecedores, fabricantes e distribuidores: previsões conjuntas (CPFR), desenvolvimento de produto, otimização de processos.</td><td>Cadeias com efeito chicote, parceiros de longo prazo.</td><td>P&amp;G (previsões com fornecedores), L'Oréal (co-desenvolvimento de embalagem), Toyota (compartilha caminhões).</td></tr>
+    <tr><td><b>Digital</b></td><td>IA (previsão, otimização), IoT (monitoramento em tempo real), blockchain (rastreabilidade, contratos inteligentes) e ERP orquestrando tudo.</td><td>Aplicável à maioria dos setores.</td><td>Torres de controle com IA, gêmeos digitais, rastreio de carga sensível.</td></tr>
+  </table>
+  </div>
+
+  <h4 style="margin:26px 0 10px">Etapas para desenvolver uma estratégia de GCS</h4>
+  <ol class="steps">
+    <li class="step"><h5><span class="n">1</span>Alinhar com os objetivos do negócio</h5><p>Crescimento, redução de custo ou sustentabilidade: a cadeia deve servir a eles.</p></li>
+    <li class="step"><h5><span class="n">2</span>Avaliar a cadeia atual</h5><p>Pontos fortes, fracos e lacunas: a linha de base para melhorar.</p></li>
+    <li class="step"><h5><span class="n">3</span>Identificar motivadores e restrições</h5><p>Tendências de mercado, expectativas dos clientes, orçamento.</p></li>
+    <li class="step"><h5><span class="n">4</span>Escolher o modelo</h5><p>Orientado pela demanda, lean, ágil, circular ou resiliente, conforme as metas.</p></li>
+  </ol>
+  <p style="margin-top:14px"><b>Implementação e otimização contínua:</b> plano de implementação (ações, cronograma, recursos, marcos) · resiliência e flexibilidade (fornecedores diversos, estoque de segurança, contingência) · medir e otimizar (custo, velocidade de entrega, dados em tempo real) · colaboração entre equipes · sustentabilidade · avaliar e revisar regularmente. O mercado de aplicações de GCS pode chegar a cerca de <b>US$ 31 bilhões até 2026</b> (ASCM).</p>
+
+  <h4 style="margin:26px 0 10px">Atualidades: o que está mudando em cada estratégia</h4>
+  <div class="cards">
+    <div class="card"><h4>On-demand</h4><p>Puxado por e-commerce, micro-fulfillment perto dos centros urbanos e armazenagem sob demanda. <b>Desafios:</b> ainda depende de previsão boa; a agilidade custa caro (trade-off custo × serviço); redes complexas; sistemas legados; custos ambientais escondidos. Nem todo pedido precisa de serviço premium: <b>segmente</b>.</p></div>
+    <div class="card"><h4>Ágil</h4><p>Visibilidade em tempo real, redes descentralizadas/modulares, troca rápida de mix, equipes multidisciplinares, digital twin. <b>Desafio:</b> estruturas tradicionais orientadas à padronização e o custo da agilidade. Agilidade só onde entrega valor.</p></div>
+    <div class="card"><h4>Lean</h4><p>Lean + digital (kanban digital, manutenção preditiva) e <b>Lean + Green</b>. Lean puro (estoque mínimo) está sendo revisto em ambientes de disrupção: entram "buffers inteligentes" e multi-fornecedores. Expandido para serviços (Lean Office).</p></div>
+    <div class="card"><h4>Circular</h4><p>Cerca de 75% das empresas já priorizam soluções circulares. Modelos "produto como serviço", assinatura e leasing. <b>Desafios:</b> coordenar muitos elos, logística reversa, tecnologia imatura para alguns materiais, infraestrutura de reciclagem no Brasil.</p></div>
+    <div class="card"><h4>Resiliente</h4><p>73% das empresas avançaram em dual-sourcing e 60% estão regionalizando (McKinsey). 83% das cadeias não respondem a uma interrupção em 24 h. A OCDE alerta: resiliência não é fechar a economia (reshoring extremo).</p></div>
+    <div class="card"><h4>Colaborativa</h4><p>Ecossistemas digitais integrados; colaboração também para metas ESG. No Brasil, mais de 50% já colaboram externamente, mas só ~19% têm orquestração ponta a ponta (PwC). Evolui por etapas: interna → parceiros próximos → rede.</p></div>
+    <div class="card wide"><h4>Tecnologias: IA + IoT + blockchain juntas</h4><p><b>IoT</b> capta o dado (sensores em caminhões, contêineres, armazéns), <b>blockchain</b> o torna imutável e confiável entre parceiros, <b>IA</b> analisa e age (previsão, torres de controle, simulação). Desafios: qualidade dos dados, integração com sistemas legados, interoperabilidade, segurança e LGPD. No Brasil, agronegócio, alimentos, farmacêutico e transporte são os setores mais promissores (rastreabilidade, cadeia do frio, exportação).</p></div>
+  </div>
+</section>
+
+<!-- ============ 6. OPERADORES ============ -->
+<section class="aula" id="operadores">
+  <div class="aula-h"><span class="num">6</span><div><h2>Operadores logísticos</h2><p>Fazer em casa ou terceirizar, e para quem.</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>A ideia central</h4><p>A logística deixou de ser só custo e virou <b>diferencial competitivo</b>. Operadores logísticos são empresas especializadas que prestam serviços integrados (transporte, armazenagem, gestão de estoques, processamento de pedidos, embalagem, distribuição, serviços de valor agregado) para que o contratante <b>foque no seu core business</b>. Objetivo de sempre: produto certo, local certo, tempo certo, menor custo e maior nível de serviço.</p></div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Tipo</th><th>Quem faz</th><th>Exemplo para lembrar</th></tr>
+    <tr><td><b>1PL</b> First-Party</td><td>A própria empresa, com recursos próprios. Sem terceirização.</td><td>Indústria com frota e armazém próprios.</td></tr>
+    <tr><td><b>2PL</b> Second-Party</td><td>Prestadores de serviço <b>pontual</b>: só transporte ou só armazenagem.</td><td>Transportadora contratada por frete.</td></tr>
+    <tr><td><b>3PL</b> Third-Party</td><td>Operador que <b>integra</b> várias atividades (transporte + estoque + distribuição) numa solução combinada.</td><td>Operador que recebe, armazena, separa e entrega.</td></tr>
+    <tr><td><b>4PL</b> Fourth-Party</td><td><b>Integrador / gestor</b> da cadeia: coordena vários 3PLs e prestadores, normalmente sem ativos próprios.</td><td>Consultoria que orquestra toda a rede de um cliente.</td></tr>
+    <tr><td><b>5PL</b> Fifth-Party</td><td>Gestão de <b>redes logísticas complexas</b> com foco em logística digital, automação, dados e IA, otimizando múltiplas cadeias.</td><td>Plataformas que agregam demanda de vários embarcadores (e-commerce).</td></tr>
+  </table>
+  </div>
+
+  <div class="cards c2">
+    <div class="card mint"><h4>Vantagens da terceirização</h4><p>Redução de custos fixos e ganho de eficiência · acesso a tecnologia e expertise · flexibilidade para variações de demanda · melhor nível de serviço e prazos · foco no core business.</p></div>
+    <div class="card yellow"><h4>Desvantagens e riscos</h4><p>Perda de controle operacional · dependência do fornecedor · falhas de comunicação e integração de sistemas · dificuldade de garantir qualidade (exige contrato e <b>SLA</b> bem definidos) · custo de troca alto se der errado.</p></div>
+    <div class="card"><h4>Contexto no Brasil</h4><p>Mercado em expansão puxado por e-commerce (capilaridade), digitalização (TMS, WMS, IoT, IA, Big Data), sustentabilidade (emissões, rotas) e nearshoring/regionalização. Empresas migrando de 3PL para 4PL e 5PL: o operador vira <b>integrador estratégico</b>, não só executor.</p></div>
+    <div class="card"><h4>Tendências</h4><p>Digitalização e automação (rastreamento em tempo real, IA, drones e robôs) · logística verde · visibilidade integrada da cadeia · modelos colaborativos 4PL/5PL · last mile urbano (lockers, micro-hubs).</p></div>
+  </div>
+
+  <div class="formula-box">
+    <div class="lbl">Método de ponderação linear (escolher o operador)</div>
+    <div class="eq">IDP = Σ (peso<sub>k</sub> × nota normalizada<sub>k</sub>)</div>
+    <div class="key">Normalização para deixar tudo entre 0 e 1, com 1 = melhor: <b>quanto maior, melhor</b> (nível de serviço, integração, capacidade, experiência) → valor / maior valor · <b>quanto menor, melhor</b> (custo, prazo) → menor valor / valor. Os pesos somam 100%. O operador de maior IDP (índice de desempenho global) é o mais equilibrado.</div>
+  </div>
+</section>
+
+<!-- ============ 7. MARKETING ============ -->
+<section class="aula" id="marketing">
+  <div class="aula-h"><span class="num">7</span><div><h2>Tendências de marketing, SCM e logística</h2><p>"O marketing vende uma promessa. A logística precisa cumprir essa promessa."</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>A ideia central</h4><p>Marketing, SCM e logística não são áreas isoladas: são funções complementares na construção da <b>proposta de valor</b>. Uma ótima campanha que atrai milhares de clientes vira problema se não houver abastecimento, estoque, transporte e distribuição para cumprir o prometido. Por isso, cada tendência de marketing tem um impacto direto na cadeia.</p></div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Tendência de marketing</th><th>Impacto na cadeia</th><th>Exemplo</th></tr>
+    <tr><td>Experiência do cliente</td><td>Nível de serviço e qualidade da entrega</td><td>E-commerce com entrega no mesmo dia</td></tr>
+    <tr><td>Omnichannel</td><td>Integração de estoques e canais</td><td>Compre online, retire na loja (click and collect)</td></tr>
+    <tr><td>Personalização (data-driven)</td><td>Previsão de demanda e planejamento</td><td>Recomendação por histórico de compras</td></tr>
+    <tr><td>Entregas rápidas</td><td>CDs bem posicionados e transporte</td><td>Same day / next day delivery</td></tr>
+    <tr><td>Marketing sustentável (green)</td><td>Logística verde e redução de emissões</td><td>Embalagens reutilizáveis, recolhimento</td></tr>
+    <tr><td>Rastreabilidade e transparência</td><td>Visibilidade e controle da cadeia</td><td>QR Code com a origem do alimento</td></tr>
+    <tr><td>Last mile / conveniência</td><td>Planejamento da distribuição urbana</td><td>Lockers, pontos de retirada</td></tr>
+    <tr><td>IA e marketing preditivo</td><td>Previsão e otimização das operações</td><td>Antecipar demanda de datas promocionais</td></tr>
+    <tr><td>Logística reversa e economia circular</td><td>Recolhimento e reaproveitamento</td><td>Recompra de celulares usados</td></tr>
+    <tr><td>Social commerce</td><td>Flexibilidade para picos de demanda</td><td>Produto viraliza com influenciador</td></tr>
+    <tr><td>AI commerce</td><td>Informação comercial e logística integrada e confiável</td><td>Assistente de IA compara preço e prazo</td></tr>
+    <tr><td>Confiabilidade da entrega</td><td>Confiabilidade e nível de serviço</td><td>Prazo realista e aviso antecipado de atraso</td></tr>
+  </table>
+  </div>
+  <p class="tip">Tendência importante: a valorização da <b>confiabilidade</b> no lugar da simples promessa de rapidez. O cliente prefere saber exatamente quando chega a receber uma promessa de "amanhã" que não se cumpre.</p>
+</section>
+
+<!-- ============ 8. BSC ============ -->
+<section class="aula" id="bsc">
+  <div class="aula-h"><span class="num">8</span><div><h2>Balanced Scorecard (BSC)</h2><p>O artigo da aula: traduzir a estratégia em objetivos, metas, indicadores e iniciativas.</p></div></div>
+
+  <div class="cards">
+    <div class="card wide"><h4>A ideia central</h4><p>Criado por <b>Kaplan e Norton</b>, o BSC é um sistema de medição de desempenho que combina indicadores <b>financeiros e não financeiros</b>, de ocorrência e de tendência, organizados em <b>quatro perspectivas</b> ligadas por relações de <b>causa e efeito</b>. Serve para traduzir a estratégia em termos operacionais e torná-la trabalho de todos. O <b>mapa estratégico</b> desenha essas relações e mostra como o trabalho de cada um se conecta aos objetivos maiores. Para cada objetivo definem-se <b>meta</b> (quanto), <b>indicador</b> (como medir) e <b>iniciativa</b> (o que fazer).</p></div>
+  </div>
+  <div class="tabs" id="bscTabs" role="tablist"></div>
+  <div class="tabpanel" id="bscPanel" role="tabpanel"></div>
+  <p class="tip">O artigo (ENEGEP 2021) aplica o BSC numa empresa de engenharia e construção de Santa Rosa (RS): faz o diagnóstico das quatro perspectivas, propõe objetivos estratégicos em cada uma, com metas, indicadores e iniciativas, e conclui que a estrutura ajuda a formalizar uma gestão estratégica que antes ficava só na cabeça do gestor. Para a prova, saiba as <b>quatro perspectivas, a pergunta de cada uma e a lógica de causa e efeito</b> (aprendizado → processos → clientes → finanças).</p>
+</section>
+
+<!-- ============ EX BCG ============ -->
+<section class="aula" id="ex-bcg">
+  <div class="aula-h"><span class="num">Ex</span><div><h2>Exercícios resolvidos — Matriz BCG</h2><p>Os dois casos da atividade de BCG.</p></div></div>
+
+  <div class="ex" id="bcg1">
+    <header class="ex-h"><span class="tag">Case 1</span><h3>TechSolutions — classificar os quatro produtos</h3></header>
+    <div class="given"><b>Enunciado:</b> "TechSolutions é uma empresa que fornece soluções de software e serviços em nuvem, focando em pequenas e médias empresas. O portfólio da empresa inclui quatro produtos principais." Preencher Estrelas, Vacas Leiteiras, Interrogações e Abacaxis com participação, crescimento e estratégia.
+      <div class="tbl-wrap" style="margin:10px 0 0"><table>
+        <tr><th>Produto</th><th class="num">Particip. (%)</th><th class="num">Cresc. (%)</th><th class="num">Receita (R$)</th><th class="num">Lucro (R$)</th></tr>
+        <tr><td>App de Produtividade</td><td class="num">30</td><td class="num">25</td><td class="num">5.000.000</td><td class="num">2.500.000</td></tr>
+        <tr><td>Software de Gestão Empresarial</td><td class="num">40</td><td class="num">5</td><td class="num">10.000.000</td><td class="num">4.000.000</td></tr>
+        <tr><td>Dispositivo de Casa Inteligente</td><td class="num">10</td><td class="num">30</td><td class="num">1.500.000</td><td class="num">−200.000</td></tr>
+        <tr><td>Aplicativo de Jogos</td><td class="num">5</td><td class="num">2</td><td class="num">500.000</td><td class="num">−100.000</td></tr>
+      </table></div>
+    </div>
+    <details class="sol"><summary>Ver resolução</summary><div class="sol-in">
+    <ol class="steps">
+      <li class="step"><h5><span class="n">1</span>Escolher os cortes dos eixos</h5><p class="fref">Critério: crescimento alto ≥ 10% a.a. · participação alta = acima da média do portfólio</p><div class="eq">Média de participação = (30+40+10+5)/4 = <b class="res">21,25%</b><br>Crescimento: 25% e 30% são altos; 5% e 2% são baixos</div><p>Aqui só temos a participação em %, sem o maior concorrente, então usamos a média como corte. Qualquer corte razoável (20%, 25%) dá a mesma classificação.</p></li>
+      <li class="step"><h5><span class="n">2</span>Cruzar os eixos</h5><p class="fref">Matriz: alto cresc. + alta part. = estrela · alto + baixa = interrogação · baixo + alta = vaca · baixo + baixa = abacaxi</p><div class="eq">App de Produtividade: 30% · 25% → <b class="res">Estrela</b><br>Software de Gestão: 40% · 5% → <b class="res">Vaca leiteira</b><br>Casa Inteligente: 10% · 30% → <b class="res">Interrogação</b><br>Jogos: 5% · 2% → <b class="res">Abacaxi</b></div></li>
+      <li class="step"><h5><span class="n">3</span>Estratégia de cada um, usando também receita e lucro</h5><div class="eq"><b>Estrela (App de Produtividade)</b>: construir/manter. Investir em marketing e capacidade para defender a liderança num mercado que cresce 25%; já lucra R$2,5 mi.<br><b>Vaca (Software de Gestão)</b>: manter. Maior receita (R$10 mi) e maior lucro (R$4 mi), mercado maduro: investir só o necessário e usar o caixa para financiar a estrela e a interrogação.<br><b>Interrogação (Casa Inteligente)</b>: construir seletivamente ou abandonar. Mercado cresce 30% mas o produto dá prejuízo (−R$200 mil) com só 10%. Investir com metas claras de participação; se não reagir, sair.<br><b>Abacaxi (Jogos)</b>: abandonar. Mercado parado (2%), participação mínima (5%) e prejuízo (−R$100 mil).</div></li>
+    </ol>
+    <div class="result ok"><span>Resposta</span><b>Estrela: App · Vaca: Software de Gestão · Interrogação: Casa Inteligente · Abacaxi: Jogos</b></div>
+    </div></details>
+  </div>
+
+  <div class="ex" id="bcg2">
+    <header class="ex-h"><span class="tag">Case 2</span><h3>Empresa de alimentos — montar a matriz e definir as estratégias</h3></header>
+    <div class="given"><b>Enunciado:</b> "Uma grande empresa do setor de alimentos decidiu analisar algumas linhas de produtos utilizando o método proposto pelo Boston Consulting Group. Com os dados abaixo, auxilie o diretor de marketing da organização a montar a matriz de análise. Posteriormente defina, e justifique, as estratégias adequadas a cada produto (construir, manter, colher ou abandonar)."
+      <div class="tbl-wrap" style="margin:10px 0 0"><table>
+        <tr><th>Linha</th><th class="num">Mercado (R$ mi)</th><th class="num">Vendas</th><th class="num">% mercado</th><th class="num">Concor.</th><th class="num">Líder</th><th class="num">2º</th><th class="num">3º</th><th class="num">Cresc.</th></tr>
+        <tr><td>Achocolatados</td><td class="num">90</td><td class="num">45</td><td class="num">50%</td><td class="num">30</td><td class="num">45</td><td class="num">20</td><td class="num">15</td><td class="num">12%</td></tr>
+        <tr><td>Biscoitos</td><td class="num">800</td><td class="num">50</td><td class="num">6%</td><td class="num">18</td><td class="num">200</td><td class="num">100</td><td class="num">50</td><td class="num">15%</td></tr>
+        <tr><td>Farináceos</td><td class="num">30</td><td class="num">20</td><td class="num">67%</td><td class="num">9</td><td class="num">20</td><td class="num">2</td><td class="num">1,5</td><td class="num">6%</td></tr>
+        <tr><td>Iogurtes</td><td class="num">900</td><td class="num">150</td><td class="num">17%</td><td class="num">20</td><td class="num">250</td><td class="num">200</td><td class="num">150</td><td class="num">7%</td></tr>
+        <tr><td>Leite em pó</td><td class="num">150</td><td class="num">30</td><td class="num">20%</td><td class="num">10</td><td class="num">60</td><td class="num">50</td><td class="num">30</td><td class="num">0%</td></tr>
+        <tr><td>Leite Longa Vida</td><td class="num">400</td><td class="num">20</td><td class="num">5%</td><td class="num">15</td><td class="num">100</td><td class="num">70</td><td class="num">50</td><td class="num">14%</td></tr>
+        <tr><td>Leite tipo "C"</td><td class="num">200</td><td class="num">10</td><td class="num">5%</td><td class="num">8</td><td class="num">40</td><td class="num">25</td><td class="num">20</td><td class="num">0%</td></tr>
+        <tr><td>Sobremesas</td><td class="num">20</td><td class="num">8</td><td class="num">40%</td><td class="num">17</td><td class="num">8</td><td class="num">7</td><td class="num">2</td><td class="num">5%</td></tr>
+        <tr><td>Sucos</td><td class="num">180</td><td class="num">10</td><td class="num">6%</td><td class="num">7</td><td class="num">90</td><td class="num">40</td><td class="num">30</td><td class="num">18%</td></tr>
+      </table></div>
+    </div>
+    <details class="sol"><summary>Ver resolução</summary><div class="sol-in">
+    <ol class="steps">
+      <li class="step"><h5><span class="n">1</span>Participação relativa de mercado de cada linha</h5><p class="fref">Fórmula: PRM = vendas da empresa / vendas do maior concorrente (se a empresa é a líder, divide pelo 2º)</p><p>Primeiro descubra se a empresa é a líder: quando as vendas dela são iguais às do "Líder" da tabela, ela é a líder.</p><div class="eq">Achocolatados: 45 = líder → 45/20 = <b class="res">2,25</b><br>Biscoitos: 50/200 = <b class="res">0,25</b><br>Farináceos: 20 = líder → 20/2 = <b class="res">10,0</b><br>Iogurtes: 150/250 = <b class="res">0,60</b> (a empresa é a 3ª)<br>Leite em pó: 30/60 = <b class="res">0,50</b> (3ª)<br>Leite Longa Vida: 20/100 = <b class="res">0,20</b><br>Leite tipo C: 10/40 = <b class="res">0,25</b><br>Sobremesas: 8 = líder → 8/7 = <b class="res">1,14</b><br>Sucos: 10/90 = <b class="res">0,11</b></div></li>
+      <li class="step"><h5><span class="n">2</span>Cortes dos eixos</h5><p class="fref">Critério: PRM ≥ 1,0 = alta participação · crescimento ≥ 10% = alto</p><div class="eq">Média do crescimento do portfólio = 77/9 = 8,6% → separa os mesmos grupos que o corte de 10%<br>Alto crescimento: Achocolatados 12%, Biscoitos 15%, Longa Vida 14%, Sucos 18%<br>Baixo: Farináceos 6%, Iogurtes 7%, Sobremesas 5%, Leite em pó 0%, Leite C 0%</div><p>Conferência: usando a % de mercado com corte na média (24%), a classificação sai idêntica. A resposta é robusta.</p></li>
+      <li class="step"><h5><span class="n">3</span>Classificação</h5><div class="eq"><span class="chip st">Estrela</span> Achocolatados (2,25 · 12%)<br><span class="chip qm">Interrogação</span> Biscoitos (0,25 · 15%), Leite Longa Vida (0,20 · 14%), Sucos (0,11 · 18%)<br><span class="chip cow">Vaca leiteira</span> Farináceos (10,0 · 6%), Sobremesas (1,14 · 5%)<br><span class="chip dog">Abacaxi</span> Iogurtes (0,60 · 7%), Leite em pó (0,50 · 0%), Leite tipo C (0,25 · 0%)</div></li>
+      <li class="step"><h5><span class="n">4</span>Estratégias justificadas</h5>
+        <div class="tbl-wrap"><table>
+          <tr><th>Linha</th><th>Quadrante</th><th>Estratégia</th><th>Por quê</th></tr>
+          <tr><td>Achocolatados</td><td>Estrela</td><td><b>Manter</b> (construir)</td><td>Líder com folga (2,25×) num mercado que cresce 12%. Investir para defender a liderança; vira vaca quando o mercado amadurecer.</td></tr>
+          <tr><td>Farináceos</td><td>Vaca</td><td><b>Manter</b></td><td>Domínio quase total (10× o 2º) num mercado maduro: gera caixa com pouco investimento e financia as interrogações.</td></tr>
+          <tr><td>Sobremesas</td><td>Vaca</td><td><b>Colher</b></td><td>Liderança apertada (8 contra 7), mercado minúsculo (R$20 mi) e 17 concorrentes: vaca fraca. Tirar caixa sem investir.</td></tr>
+          <tr><td>Biscoitos</td><td>Interrogação</td><td><b>Construir</b></td><td>Mercado enorme (R$800 mi) crescendo 15% e a empresa já é a 3ª (50). Cada ponto de participação vale muito: é a melhor aposta para virar estrela.</td></tr>
+          <tr><td>Sucos</td><td>Interrogação</td><td><b>Construir</b> (seletivo)</td><td>Maior crescimento do portfólio (18%) e só 7 concorrentes, mas líder muito forte (9× maiores). Investir com metas e prazo; se não ganhar espaço, abandonar.</td></tr>
+          <tr><td>Leite Longa Vida</td><td>Interrogação</td><td><b>Colher</b> ou abandonar</td><td>Participação de 5% num mercado com 15 concorrentes e produto quase commodity. Os recursos rendem mais em Biscoitos e Sucos.</td></tr>
+          <tr><td>Iogurtes</td><td>Abacaxi</td><td><b>Colher</b> (não abandonar)</td><td>Pela regra é abacaxi, mas é a <b>maior venda da empresa</b> (R$150 mi), 3ª colocada no maior mercado (R$900 mi). Cortar investimento e extrair caixa; abandonar seria jogar fora receita.</td></tr>
+          <tr><td>Leite em pó</td><td>Abacaxi</td><td><b>Colher</b></td><td>Mercado parado (0%) e 3º lugar. Ainda vende R$30 mi: manter enquanto dá caixa, sem investir.</td></tr>
+          <tr><td>Leite tipo C</td><td>Abacaxi</td><td><b>Abandonar</b></td><td>Mercado parado, 5% de participação, vendas de só R$10 mi. Libera recursos.</td></tr>
+        </table></div>
+      </li>
+    </ol>
+    <div class="result ok"><span>Resposta</span><b>Estrela: Achocolatados · Vacas: Farináceos e Sobremesas · Interrogações: Biscoitos, Longa Vida e Sucos · Abacaxis: Iogurtes, Leite em pó e Leite C</b></div>
+    <p class="tip">A estratégia é a parte que tem nota de justificativa, não de gabarito. A classificação é conta; a estratégia precisa citar os números (tamanho do mercado, vendas, nº de concorrentes, distância do líder). O caso dos Iogurtes é a pegadinha clássica: a matriz não olha o tamanho da receita.</p>
+    </div></details>
+  </div>
+
+  <div class="lab-box" id="bcgLab">
+    <div class="lbl">Matriz BCG interativa · Case 2 (alimentos)</div>
+    <div class="ctrls">
+      <label>Corte de crescimento do mercado: <b id="cgv">10%</b><input type="range" id="cg" min="2" max="16" step="0.5" value="10"></label>
+      <label>Corte de participação relativa: <b id="csv">1,0</b><input type="range" id="cs" min="0.3" max="3" step="0.05" value="1"></label>
+    </div>
+    <svg class="bcg" id="bcgSvg" viewBox="0 0 720 440" role="img" aria-label="Matriz BCG com as nove linhas de produto"></svg>
+    <div class="readout" id="bcgOut">Clique numa bolha para ver a classificação. O tamanho da bolha é proporcional às vendas da linha. Mexa nos cortes e veja quais produtos mudam de quadrante.</div>
+    <p class="tip">Repare que o eixo horizontal é invertido (alta participação à esquerda) e em escala logarítmica, como na matriz original do BCG.</p>
+  </div>
+</section>
+
+<!-- ============ EX CICLO ============ -->
+<section class="aula" id="ex-ciclo">
+  <div class="aula-h"><span class="num">Ex</span><div><h2>Exercício — Ciclo de vida do produto</h2><p>Os números do artigo da Colméia Confecções (vestido × blusa).</p></div></div>
+
+  <div class="ex" id="cv1">
+    <header class="ex-h"><span class="tag">Artigo</span><h3>Colméia Confecções — quanto custa vender no declínio?</h3></header>
+    <div class="given"><b>Dados do artigo</b> (lote padrão de 400 peças de cada produto, 2008–2009). <b>Vestido:</b> preço R$52,00 nas fases de introdução, crescimento e maturidade e R$36,40 no declínio; custo de produção R$31,90; 355 peças vendidas até a maturidade e 45 no declínio. <b>Blusa:</b> preço R$39,90 até a maturidade e R$13,17 no declínio; custo R$22,90; 86 peças vendidas até a maturidade e 314 no declínio. Calcule o resultado direto de cada produto e compare a gestão do ciclo de vida.</div>
+    <details class="sol"><summary>Ver resolução</summary><div class="sol-in">
+    <ol class="steps">
+      <li class="step"><h5><span class="n">1</span>Resultado direto por peça em cada fase</h5><p class="fref">Fórmula: resultado direto unitário = preço de venda − custo de produção</p><div class="eq">Vestido: 52,00 − 31,90 = <b class="res">R$20,10</b> (intro → maturidade) · 36,40 − 31,90 = <b class="res">R$4,50</b> (declínio)<br>Blusa: 39,90 − 22,90 = <b class="res">R$17,00</b> (intro → maturidade) · 13,17 − 22,90 = <b class="res">−R$9,73</b> (declínio)</div></li>
+      <li class="step"><h5><span class="n">2</span>Resultado total de cada produto</h5><p class="fref">Fórmula: resultado = Σ (quantidade da fase × resultado unitário da fase)</p><div class="eq">Vestido: 355 × 20,10 + 45 × 4,50 = 7.135,50 + 202,50 = <b class="res">R$7.338,00</b><br>Blusa: 86 × 17,00 + 314 × (−9,73) = 1.462,00 − 3.055,22 = <b class="res">−R$1.593,22</b></div></li>
+      <li class="step"><h5><span class="n">3</span>Quanto do lote saiu no declínio</h5><p class="fref">Fórmula: % no declínio = peças no declínio / 400</p><div class="eq">Vestido: 45/400 = <b class="res">11%</b> (89% vendido com margem cheia)<br>Blusa: 314/400 = <b class="res">78,5%</b> (só 21,5% com margem cheia)</div><p>O artigo arredonda para "9%" e "79%". O 9% do vestido não confere com 45/400 (dá 11,25%), e para a blusa o artigo escreve "apenas 9%" quando deveria ser 21,5%. Na prova, use as contas.</p></li>
+    </ol>
+    <div class="result ok"><span>Resposta</span><b>Vestido: lucro de R$7.338,00 · Blusa: prejuízo de R$1.593,22</b></div>
+    <p style="margin-top:10px"><b>Interpretação:</b> o vestido teve gestão razoável do ciclo de vida: quase todo o lote foi vendido antes do declínio. A blusa ficou com quase 80% do lote encalhado até o declínio e foi liquidada abaixo do custo. A lição logística: em moda, o ciclo é curto, então a empresa deve <b>produzir lotes menores, acompanhar as vendas por fase e reabastecer só o que gira</b> (estratégia ágil/on-demand), em vez de produzir 400 peças de uma vez. A análise do ciclo de vida serve para decidir quanto produzir, quando produzir, quanto manter em estoque e quando retirar o produto.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ EX OPERADORES ============ -->
+<section class="aula" id="ex-operadores">
+  <div class="aula-h"><span class="num">Ex</span><div><h2>Exercícios resolvidos — Operadores logísticos</h2><p>Escolha do operador por ponderação linear e economia da terceirização.</p></div></div>
+
+  <div class="ex" id="op1">
+    <header class="ex-h"><span class="tag">Estudo de caso 1</span><h3>TechParts S.A. — qual operador contratar?</h3></header>
+    <div class="given"><b>Contexto:</b> indústria de componentes eletrônicos (automóveis e equipamentos médicos) em Campinas. Pedidos subiram 35%. Hoje: custo logístico R$1.200.000/mês, nível de serviço 92%, armazém de 5.000 m² com 85% de ocupação, retrabalho de 4%, frota terceirizada sem controle centralizado, sistema pouco integrado ao ERP. <b>Metas:</b> reduzir custos em 10%, nível de serviço ≥ 97%, implantar em até 6 meses, integrar ao ERP, mais visibilidade.
+      <div class="tbl-wrap" style="margin:10px 0 0"><table>
+        <tr><th>Critério</th><th class="num">Peso</th><th class="num">OL Alfa</th><th class="num">OL Beta</th><th class="num">OL Gama</th></tr>
+        <tr><td>Custo mensal (R$ mil)</td><td class="num">30%</td><td class="num">1.000</td><td class="num">1.100</td><td class="num">1.050</td></tr>
+        <tr><td>Nível de serviço (%)</td><td class="num">30%</td><td class="num">95</td><td class="num">98</td><td class="num">96</td></tr>
+        <tr><td>Integração com ERP (0–10)</td><td class="num">15%</td><td class="num">7</td><td class="num">9</td><td class="num">8</td></tr>
+        <tr><td>Capacidade de armazenagem (m²)</td><td class="num">10%</td><td class="num">7.000</td><td class="num">8.000</td><td class="num">6.500</td></tr>
+        <tr><td>Prazo de implantação (meses)</td><td class="num">5%</td><td class="num">3</td><td class="num">6</td><td class="num">4</td></tr>
+        <tr><td>Experiência no setor (anos)</td><td class="num">10%</td><td class="num">4</td><td class="num">7</td><td class="num">5</td></tr>
+      </table></div>
+      Pede-se: análise qualitativa (vantagens, riscos, fatores críticos de sucesso), ponderação linear com normalização e IDP, escolha justificada e discussão (o que terceirizar, KPIs do SLA, digitalização e sustentabilidade).
+    </div>
+    <details class="sol"><summary>Ver resolução</summary><div class="sol-in">
+    <ol class="steps">
+      <li class="step"><h5><span class="n">1</span>Normalizar cada critério (1 = melhor)</h5><p class="fref">Fórmulas: maior é melhor → valor / máximo · menor é melhor (custo, prazo) → mínimo / valor</p><div class="eq">Custo: 1000/1000 = 1,000 · 1000/1100 = 0,909 · 1000/1050 = 0,952<br>Serviço: 95/98 = 0,969 · 98/98 = 1,000 · 96/98 = 0,980<br>ERP: 7/9 = 0,778 · 9/9 = 1,000 · 8/9 = 0,889<br>Capacidade: 7000/8000 = 0,875 · 1,000 · 6500/8000 = 0,813<br>Prazo: 3/3 = 1,000 · 3/6 = 0,500 · 3/4 = 0,750<br>Experiência: 4/7 = 0,571 · 7/7 = 1,000 · 5/7 = 0,714</div></li>
+      <li class="step"><h5><span class="n">2</span>Multiplicar pelos pesos e somar</h5><p class="fref">Fórmula: IDP = Σ (peso × nota normalizada)</p><div class="eq">Alfa: 0,30×1 + 0,30×0,969 + 0,15×0,778 + 0,10×0,875 + 0,05×1 + 0,10×0,571<br>&nbsp;&nbsp;&nbsp;&nbsp;= 0,300 + 0,291 + 0,117 + 0,088 + 0,050 + 0,057 = <b class="res">0,902</b><br>Beta: 0,273 + 0,300 + 0,150 + 0,100 + 0,025 + 0,100 = <b class="res">0,948</b><br>Gama: 0,286 + 0,294 + 0,133 + 0,081 + 0,038 + 0,071 = <b class="res">0,903</b></div></li>
+      <li class="step"><h5><span class="n">3</span>Conferir contra as metas da empresa</h5><p class="fref">Redução de custo = (1.200 − custo proposto) / 1.200</p><div class="eq">Alfa: −16,7% de custo ✔ · serviço 95% ✘ (meta ≥ 97%) · 3 meses ✔<br>Beta: −8,3% de custo ✘ (meta 10%) · serviço 98% ✔ · 6 meses ✔ (no limite) · melhor ERP ✔<br>Gama: −12,5% de custo ✔ · serviço 96% ✘ · 4 meses ✔</div></li>
+    </ol>
+    <div class="result ok"><span>Resposta</span><b>OL Beta (IDP 0,948) é o mais equilibrado</b></div>
+    <p style="margin-top:10px"><b>Justificativa:</b> Beta lidera em quatro dos seis critérios (serviço, ERP, capacidade, experiência) e é o único que atinge a meta de nível de serviço (98% ≥ 97%), que é o principal problema hoje (92%). Ele não chega aos 10% de redução de custo (8,3%), mas o custo cai de R$1,2 mi para R$1,1 mi e a queda do retrabalho (4%) e o fim da frota sem controle tendem a cobrir a diferença. Alfa é o mais barato, mas falha no nível de serviço e tem pouca experiência no setor eletrônico, um risco sério para componentes de equipamentos médicos. Alfa e Gama ficam praticamente empatados em segundo.</p>
+    <h4 style="margin:18px 0 8px">Análise qualitativa e discussão</h4>
+    <div class="a" style="font-size:15px">
+      <p><b>Vantagens da terceirização para a TechParts:</b> resolve a saturação do armazém (85% de ocupação; Beta oferece 8.000 m²), traz tecnologia e integração com ERP que a empresa não tem, transforma custo fixo em variável e absorve o crescimento de 35% dos pedidos.</p>
+      <p><b>Riscos:</b> perda de controle sobre peças críticas (área médica), dependência de um único operador, falhas de integração de sistemas na transição, vazamento de informação.</p>
+      <p><b>Fatores críticos de sucesso:</b> SLA com metas e penalidades, integração ERP–WMS–TMS testada antes da virada, experiência no setor eletrônico, transição em fases, governança com reuniões periódicas e indicadores compartilhados, capacidade para crescer.</p>
+      <p><b>O que terceirizar:</b> armazenagem, separação de pedidos, gestão do transporte e da frota (onde está a ineficiência e não é o core business). Manter dentro de casa o planejamento de demanda e a relação com clientes estratégicos.</p>
+      <p><b>KPIs do SLA:</b> entregas no prazo (OTIF), acuracidade de estoque, erros de separação, avarias, lead time do pedido, custo logístico por pedido, ocupação do armazém, tempo de resposta a ocorrências, disponibilidade do sistema de rastreio.</p>
+      <p><b>Digitalização e sustentabilidade:</b> pesam a favor de operadores com rastreio em tempo real e integração (Beta tem ERP 9), e de quem otimiza rotas e reduz emissões. Também abrem caminho para evoluir de 3PL para 4PL depois, como a diretoria quer.</p>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="lab-box" id="pondLab">
+    <div class="lbl">Ponderação interativa · TechParts</div>
+    <p style="font-size:15px">Mude os pesos e veja se a escolha se mantém. Os pesos são reescalados para somar 100%.</p>
+    <div class="ctrls" id="pondCtrls"></div>
+    <div class="tbl-wrap"><table id="pondTbl"></table></div>
+    <div class="readout" id="pondOut"></div>
+    <p class="tip">Teste: suba o peso do custo para 60 e Beta continua na frente. Alfa só passa quando o custo pesa uns 85 com os outros pesos fixos, ou quando você zera nível de serviço e ERP. Isso mostra que a escolha de Beta é <b>robusta</b>, um bom argumento para escrever na prova. Mesmo assim, justifique <b>por que</b> os pesos fazem sentido para o problema da empresa (aqui, o problema é nível de serviço).</p>
+  </div>
+
+  <div class="ex" id="op2">
+    <header class="ex-h"><span class="tag">Estudo de caso 2</span><h3>Indústria de autopeças — terceirizar compensa?</h3></header>
+    <div class="given"><b>Contexto:</b> indústria de equipamentos e componentes automotivos em expansão, que faz internamente armazenagem, estoques, separação e distribuição, e está perdendo nível de serviço. 8.000 pedidos/mês.
+      <div class="tbl-wrap" style="margin:10px 0 0"><table>
+        <tr><th>Item</th><th class="num">Operação atual</th><th class="num">Proposta do operador</th></tr>
+        <tr><td>Armazenagem</td><td class="num">R$85.000</td><td class="num">R$70.000</td></tr>
+        <tr><td>Transporte</td><td class="num">R$180.000</td><td class="num">R$165.000</td></tr>
+        <tr><td>Pessoal operacional / gestão</td><td class="num">R$65.000</td><td class="num">R$35.000</td></tr>
+        <tr><td>Tecnologia e sistemas</td><td class="num">R$15.000</td><td class="num">incluído</td></tr>
+        <tr><td>Entregas no prazo</td><td class="num">88%</td><td class="num">96% (meta)</td></tr>
+        <tr><td>Avarias</td><td class="num">2,5%</td><td class="num">&lt; 1%</td></tr>
+        <tr><td>Erros de separação</td><td class="num">3%</td><td class="num">&lt; 1%</td></tr>
+      </table></div>
+      Questões: 1) há vantagem econômica? economia mensal e percentual · 2) benefícios estratégicos · 3) riscos · 4) KPIs do contrato · 5) redução de custo ou posicionamento competitivo?
+    </div>
+    <details class="sol"><summary>Ver resolução</summary><div class="sol-in">
+    <ol class="steps">
+      <li class="step"><h5><span class="n">1</span>Custo mensal de cada alternativa</h5><p class="fref">Fórmula: custo total = Σ dos custos mensais</p><div class="eq">Atual = 85.000 + 180.000 + 65.000 + 15.000 = <b class="res">R$345.000/mês</b><br>Operador = 70.000 + 165.000 + 35.000 + 0 = <b class="res">R$270.000/mês</b></div></li>
+      <li class="step"><h5><span class="n">2</span>Economia</h5><p class="fref">Fórmulas: economia = atual − proposta · % = economia / atual</p><div class="eq">Economia = 345.000 − 270.000 = <b class="res">R$75.000/mês</b> (R$900.000/ano)<br>% = 75.000 / 345.000 = <b class="res">21,7%</b></div></li>
+      <li class="step"><h5><span class="n">3</span>Custo por pedido (ajuda a comparar)</h5><p class="fref">Fórmula: custo por pedido = custo mensal / pedidos por mês</p><div class="eq">Atual: 345.000 / 8.000 = R$43,13 · Operador: 270.000 / 8.000 = <b class="res">R$33,75 por pedido</b></div></li>
+    </ol>
+    <div class="result ok"><span>Resposta 1</span><b>Sim: economia de R$75.000/mês (21,7%), com nível de serviço melhor</b></div>
+    <div class="a" style="font-size:15px; margin-top:14px">
+      <p><b>2. Benefícios estratégicos:</b> entregas no prazo de 88% para 96%; avarias e erros de separação abaixo de 1% (menos retrabalho, devolução e reclamação); tecnologia e rastreamento sem investimento próprio; flexibilidade para acompanhar a expansão da área atendida; foco da empresa em engenharia e produção.</p>
+      <p><b>3. Riscos:</b> perda de controle operacional; dependência do operador (custo alto de voltar atrás); metas são "contratuais", não garantidas; integração de sistemas; perda de conhecimento interno; reajustes futuros de preço; impacto nos funcionários atuais.</p>
+      <p><b>4. KPIs do contrato:</b> entregas no prazo (≥ 96%), índice de avarias (&lt; 1%), erros de separação (&lt; 1%), acuracidade de estoque, lead time do pedido, custo por pedido, tempo de resposta a ocorrências, disponibilidade do rastreamento. Cada um com meta, forma de medir e penalidade.</p>
+      <p><b>5. Redução de custo ou posicionamento?</b> As duas coisas, mas o ganho maior é o posicionamento competitivo. Os 21,7% de economia sozinhos já justificariam, porém o que resolve o problema da empresa (perder nível de serviço enquanto cresce) é a melhora de 88% para 96% e a queda de erros. Terceirizar é uma decisão estratégica de onde concentrar competência, não só uma conta de custo.</p>
+    </div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ BOMFRIO ============ -->
+<section class="aula" id="bomfrio">
+  <div class="aula-h"><span class="num">Caso</span><div><h2>Estudo de caso — a empresa BomFrio</h2><p>O caso do capítulo de canais de distribuição (Novaes), com as nove questões propostas.</p></div></div>
+
+  <div class="given" style="font-size:15px"><b>Resumo do caso.</b> A BomFrio, de um grande grupo industrial, está se instalando em <b>Joinville (SC)</b> para fabricar aparelhos de ar-condicionado. Um grupo (gerente de marketing, dois representantes de vendas, engenheiro do produto e especialista em logística) define os canais. Dois segmentos homogêneos: <b>clientes institucionais</b> (governo e grandes empresas, lotes grandes, licitação) e <b>famílias e pequenas empresas</b> (uma ou duas unidades). Propostas: institucionais atendidos direto pelo setor de vendas do fabricante (nível zero); distribuição <b>seletiva</b>; varejo abastecido direto nas regiões <b>Sul e Sudeste</b> (nível 1) e por um <b>distribuidor regional exclusivo</b> nas demais (nível 2), com a ideia de encurtar quando a demanda justificar; e <b>representantes regionais (dealers)</b> para pequenas e médias empresas (nível 1). Funções: o aparelho é silencioso mas exige uma <b>base especial</b> de instalação (os dealers instalam, o varejo não); duas voltagens e três capacidades em BTU; tratamento <b>anti-ferrugem</b> para o litoral, que o marketing quer em toda a linha. Criou-se um subgrupo para estudar a questão com benchmarking.</div>
+
+  <svg class="flow" viewBox="0 0 720 266" role="img" aria-label="Os quatro canais propostos para a BomFrio">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>
+    <rect x="300" y="8" width="120" height="34" class="hl"/><text x="335" y="30">Indústria</text>
+    <path d="M360 42 V58 H80 V78"/><path d="M360 58 H260 V128"/><path d="M360 58 H450 V128"/><path d="M360 58 H630 V78"/>
+    <rect x="20" y="80" width="120" height="44"/><text x="34" y="98">Setor de vendas</text><text x="34" y="114">do fabricante</text>
+    <rect x="570" y="80" width="120" height="44"/><text x="582" y="98">Distribuidor</text><text x="582" y="114">regional</text>
+    <rect x="200" y="130" width="120" height="44"/><text x="212" y="148">Representantes</text><text x="212" y="164">(dealers)</text>
+    <rect x="390" y="130" width="120" height="44"/><text x="420" y="156">Varejistas</text>
+    <rect x="570" y="140" width="120" height="34"/><text x="600" y="162">Varejistas</text>
+    <path d="M80 124 V190"/><path d="M260 174 V190"/><path d="M450 174 V190"/><path d="M630 124 V138"/><path d="M630 174 V190"/>
+    <rect x="14" y="192" width="132" height="34"/><text x="22" y="213">Grandes clientes</text>
+    <rect x="200" y="192" width="120" height="34"/><text x="210" y="213">Peq. empresas</text>
+    <rect x="390" y="192" width="120" height="34"/><text x="400" y="213">Pessoa física</text>
+    <rect x="570" y="192" width="120" height="34"/><text x="580" y="213">Pessoa física</text>
+    <rect x="380" y="122" width="140" height="112" class="zone"/><rect x="560" y="72" width="140" height="162" class="zone"/><text x="384" y="118" class="cap">A</text><text x="564" y="68" class="cap">B</text>
+    <text x="80" y="258" class="cap" text-anchor="middle">Canal 1 · nível 0</text><text x="260" y="258" class="cap" text-anchor="middle">Canal 2 · nível 1</text><text x="450" y="258" class="cap" text-anchor="middle">Canal 3 · Sul e SE</text><text x="630" y="258" class="cap" text-anchor="middle">Canal 4 · outras</text>
+  </svg>
+
+  <div class="qa"><div class="q">1. Encurtar o canal 4 (eliminar o distribuidor regional) não é fácil. Vantagens e desvantagens de adotar desde o início a estrutura do canal 3 no país todo? Se a Figura 4.7 for adotada, que dificuldades, custos e investimentos haveria para encurtar daqui a cinco anos?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p><b>Canal 3 no país todo desde o início.</b> Vantagens: contato direto com todos os varejistas, controle da marca, do preço e do serviço, nenhuma margem para distribuidor, nenhum conflito futuro na hora de encurtar. Desvantagens: exige muitos recursos (força de vendas, CDs ou transporte de longa distância para regiões de baixa demanda), custo de atender varejistas pequenos e dispersos, e o mercado inicial está no Sul/Sudeste, então seria antieconômico. É exatamente o argumento do técnico de logística.</p>
+    <p><b>Encurtar em cinco anos.</b> Dificuldades: o distribuidor exclusivo terá a carteira e o relacionamento com os varejistas da região; romper o contrato gera conflito, possível disputa judicial e risco de ele migrar para um concorrente levando os clientes. Custos e investimentos: CD ou ponto de apoio regional (ou transporte direto de Joinville), equipe de vendas e de pós-venda na região, sistemas de pedidos (EDI) com muitos varejistas, estoque descentralizado e indenização ou transição com o distribuidor. Saída: prever no contrato inicial as condições de saída e uma transição gradual, ou transformar o distribuidor em parceiro de serviços (a solução do slide de encurtamento).</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">2. Por que separar clientes pequenas empresas de clientes pessoas físicas? Os primeiros não poderiam comprar direto nas lojas? Vantagens e desvantagens dessa separação.</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p>Poderiam comprar na loja, mas são <b>segmentos com necessidades diferentes</b> (etapa 1 do projeto de canal): a pequena empresa compra algumas unidades, precisa de orçamento, nota fiscal de empresa, condições de pagamento, projeto e principalmente <b>instalação da base especial</b>, que o varejo não faz. O dealer oferece esse atendimento técnico e consultivo.</p>
+    <p><b>Vantagens:</b> serviço adequado a cada perfil, função de instalação garantida (e com ela a vantagem do baixo ruído), maior penetração no mercado de PMEs, o setor de vendas do fabricante fica livre para os grandes clientes. <b>Desvantagens:</b> mais um canal para gerenciar e remunerar, risco de conflito com o varejo (o mesmo produto em dois canais, questão 3), possível diferença de preço que confunde o cliente.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">3. Um conflito entre dealers e varejistas (canais 2 e 3) pode ocorrer. Por quê? O que fazer para evitá-lo?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p>É o risco típico dos <b>canais múltiplos</b>: os dois vendem o mesmo produto na mesma região. A pequena empresa pode comprar no varejo (mais barato, sem instalação) e a pessoa física pode procurar o dealer (com instalação). Um canal "rouba" vendas do outro, e quem tiver custo menor puxa o preço para baixo.</p>
+    <p><b>Como evitar:</b> política de preços clara e coerente nos dois canais; regras de segmentação (dealer atende CNPJ, varejo atende consumidor); diferenciar a oferta (dealer vende produto + instalação + manutenção; varejo vende o aparelho e indica instaladores credenciados, que podem ser os próprios dealers); dar ao varejo uma comissão quando o cliente for para o dealer; comunicação e contratos que definam o território de cada um.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">4. Outro conflito pode surgir entre os dealers e o corpo de vendas do fabricante, por causa da "área cinzenta" dos clientes médios (são grandes ou pequenos?). Analise e proponha soluções.</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p>Sem um critério objetivo, a mesma empresa média pode ser disputada pelos dois: o vendedor do fabricante (que quer volume) e o dealer (que depende dessas vendas). Pior: o cliente pode jogar um contra o outro para conseguir desconto.</p>
+    <p><b>Soluções:</b> critério objetivo de corte (por exemplo, quantidade de unidades por pedido, valor do pedido ou exigência de licitação: acima do corte é do fabricante, abaixo é do dealer); cadastro único de clientes com "dono" da conta; comissão para o dealer quando um cliente dele cresce e passa para o fabricante (ou atendimento conjunto, em que o dealer instala e faz o pós-venda dos grandes pedidos); revisão periódica das regras.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">5. Identifique no caso as funções: a) customização do produto; b) afirmação da qualidade; c) variedade; d) serviços de pós-venda; e) serviços logísticos. Foram explicitadas de forma completa e adequada?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <ul>
+      <li><b>Customização:</b> o tratamento anti-ferrugem para aparelhos do litoral (e a discussão de estender a toda a linha).</li>
+      <li><b>Afirmação da qualidade:</b> o baixo ruído como vantagem competitiva, e a necessidade de comunicar ao comprador que isso exige a base especial. Não se falou de garantia explícita.</li>
+      <li><b>Variedade:</b> duas voltagens (110 e 220 V) e pelo menos três capacidades em BTU/h.</li>
+      <li><b>Pós-venda:</b> só a instalação da base pelos dealers. Não se tratou de manutenção, assistência técnica, garantia, peças de reposição nem atendimento ao consumidor pessoa física.</li>
+      <li><b>Serviços logísticos:</b> praticamente não discutidos. Não se definiu armazenagem, CDs, transporte para as regiões, prazos de entrega, estoque por voltagem/capacidade/tratamento.</li>
+    </ul>
+    <p><b>Avaliação:</b> não foram explicitadas de forma completa. Faltaram pós-venda (assistência técnica é essencial para ar-condicionado), serviços logísticos e também <b>disponibilidade</b> (ar-condicionado é sazonal: o pico do verão exige estoque posicionado antes) e <b>informação sobre o produto</b> ao consumidor.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">6. Você lidera o subgrupo que vai analisar o tratamento contra ferrugem. Delineie a sequência de tarefas (objetivos, metodologia, resultados), considerando logística, manufatura, marketing e vendas.</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <ol>
+      <li><b>Dimensionar o mercado litorâneo</b> (marketing/vendas). Objetivo: saber quanto da demanda está em cidades litorâneas. Método: dados de população, renda, clima e vendas dos concorrentes por região. Resultado: % da demanda que precisa do tratamento.</li>
+      <li><b>Benchmarking dos concorrentes</b> (marketing). Objetivo: ver como eles tratam a corrosão e quanto cobram. Método: pesquisa de produtos, assistência técnica, reclamações. Resultado: padrão de mercado e oportunidade de diferenciação.</li>
+      <li><b>Custo do tratamento</b> (manufatura). Objetivo: custo unitário com e sem tratamento, impacto no tempo de produção. Método: engenharia de processo e testes. Resultado: custo adicional por aparelho.</li>
+      <li><b>Impacto logístico</b> (logística). Objetivo: comparar duas linhas de produto (mais SKUs, mais estoque, risco de mandar o aparelho errado para a região errada) com linha única tratada. Método: simulação de estoques e da distribuição por região. Resultado: custo logístico de cada alternativa.</li>
+      <li><b>Comparar custo × benefício</b> (todos). Opções: linha única tratada, duas linhas, ou tratamento como item de customização no dealer. Resultado: recomendação com preço sugerido e argumento de venda.</li>
+      <li><b>Apresentar ao grupo</b> e incorporar no projeto do canal (etapas 4 e 5).</li>
+    </ol>
+  </div></details></div>
+
+  <div class="qa"><div class="q">7. Compare as estruturas logísticas necessárias para atender os canais 3 e 4.</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p><b>Canal 3 (Sul/Sudeste, direto ao varejo):</b> a BomFrio precisa da estrutura toda: processamento de pedidos de muitos varejistas, estoque de produto acabado em Joinville e possivelmente CDs regionais (SP, por exemplo), transporte fracionado ("um para muitos") para muitas lojas, equipe comercial, crédito e cobrança de cada loja, reposição frequente em lotes pequenos. Mais custo e mais controle.</p>
+    <p><b>Canal 4 (outras regiões, via distribuidor):</b> a BomFrio faz transferências em <b>lotação completa</b> ("um para um") para poucos distribuidores, com poucos pedidos grandes e um cliente de crédito por região. O distribuidor assume estoque regional, entrega fracionada, cobrança e relacionamento com os varejistas. Menos custo e investimento para a fábrica, menos controle e uma margem a pagar ao distribuidor.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">8. Os resultados do grupo são satisfatórios? Onde o grupo trouxe a visão do cliente? Faltou algo ou daria para simplificar?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <p>Parcialmente. O grupo concluiu a etapa 1 (segmentos) e começou a 2 (funções), mas a <b>visão do cliente veio de dentro</b>: das opiniões de marketing, vendas e engenharia, sem pesquisa com clientes reais. O próprio método pede foco no cliente nas etapas 1 e 2.</p>
+    <p><b>Faltou:</b> pesquisa com consumidores e varejistas, pós-venda e assistência técnica, sazonalidade, serviços logísticos, as etapas 3 a 6 (benchmarking, revisão, custo × benefício, integração) e critérios para resolver os conflitos entre canais. <b>Simplificação possível:</b> começar com menos canais (por exemplo, usar distribuidores também para os dealers fora do Sul/Sudeste) e ir abrindo à medida que o volume justificar.</p>
+  </div></details></div>
+
+  <div class="qa"><div class="q">9. Como fazer o benchmarking da estrutura de distribuição em relação aos principais concorrentes?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a">
+    <ol>
+      <li>Identificar os principais concorrentes em cada segmento e região.</li>
+      <li>Mapear os canais deles: comprimento, amplitude, quem são os intermediários, onde ficam os CDs. Fontes: lojas, sites, associações do setor, distribuidores, licitações públicas (que são abertas), clientes.</li>
+      <li>Avaliar as funções que eles oferecem: prazos de entrega, instalação, garantia, assistência técnica, variedade, disponibilidade no verão.</li>
+      <li>Ouvir varejistas, dealers e clientes (cliente oculto, entrevistas) sobre o desempenho de cada concorrente.</li>
+      <li>Comparar com o projeto da BomFrio, identificar lacunas e melhores práticas e levar o resultado para a revisão do projeto (etapa 4).</li>
+    </ol>
+  </div></details></div>
+</section>
+
+<!-- ============ DISCUSSÃO ============ -->
+<section class="aula" id="discussao">
+  <div class="aula-h"><span class="num">Q&amp;A</span><div><h2>Questões de discussão</h2><p>As perguntas abertas dos slides e dos textos, respondidas.</p></div></div>
+
+  <h4 style="margin:6px 0 12px">Distribuição física (slide "perguntas para discussão")</h4>
+  <div class="qa"><div class="q">Quando a operação "um para um" pode ser mais eficiente que a "um para muitos"? Quando a consolidação deixa de ser vantajosa?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Quando o destino recebe volume suficiente para lotar o veículo (CD para loja grande, fábrica para CD) e quando os clientes estão muito distantes uns dos outros. A consolidação deixa de valer a pena quando as paradas extras (tempo de parada, desvios) custam mais do que o ganho de encher o caminhão, quando o tempo de ciclo estoura o turno, ou quando os produtos são incompatíveis entre si (periculosidade, contaminação).</p></div></details></div>
+  <div class="qa"><div class="q">Menos quilômetros significa necessariamente menor custo?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Não. O custo tem parte fixa (veículo parado também custa), tempo de parada, pedágios, velocidade média da via, custo de estoque em trânsito e nível de serviço. Uma rota mais curta por vias lentas ou com mais paradas pode sair mais cara. No exercício dos 10 veículos da P1, o veículo maior (menos viagens) não foi o mais barato por causa do custo de estoque.</p></div></details></div>
+  <div class="qa"><div class="q">Qual o impacto do tempo de parada nos clientes? E da frequência de entrega?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p><b>Tempo de parada:</b> entra multiplicado pelo número de clientes (t<sub>3</sub> = n × T); costuma ser a maior parcela do tempo de ciclo. Reduzi-lo (descarga paletizada, conferência eletrônica, janelas de horário) permite atender mais clientes por roteiro. <b>Frequência:</b> entregas mais frequentes geram cargas menores por visita e mais roteiros, ou seja, mais veículos (n<sub>v</sub> = m / [n<sub>R</sub> × T × t/7]); menos frequência dá cargas maiores e menos veículos, mas piora o serviço e aumenta o estoque no cliente.</p></div></details></div>
+  <div class="qa"><div class="q">Como a densidade espacial dos clientes muda o problema? E o retorno vazio?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p><b>Densidade alta</b> (muitos clientes por km²): percursos curtos dentro do bolsão, mais clientes por roteiro, veículos menores e ágeis. <b>Densidade baixa</b>: o tempo de deslocamento domina e pode compensar o "um para um" ou um distribuidor local. <b>Retorno vazio</b>: o custo da volta é pago sem receita, então o custo por viagem praticamente dobra; buscar carga de retorno (fator exclusivo do "um para um") ou logística reversa reduz o custo.</p></div></details></div>
+  <div class="qa"><div class="q">Qual o conflito entre custo de transporte e nível de serviço? Que informações e tecnologias melhorariam a decisão?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Serviço melhor (entregas rápidas e frequentes, janelas curtas) exige mais veículos, cargas menores e estoque descentralizado, que custam mais. O ponto ótimo depende do valor que o cliente dá ao serviço. Ajudam: roteirizadores, rastreamento GPS/IoT, EDI com os clientes, dados de demanda por cliente, WMS/TMS e previsão com IA.</p></div></details></div>
+
+  <h4 style="margin:26px 0 12px">Marketing × logística (estudo de situação)</h4>
+  <div class="given" style="font-size:15px">Um e-commerce faz uma campanha nas redes sociais com 40% de desconto e frete grátis para todo o Brasil. A campanha viraliza e as vendas sobem <b>300%</b>. Resultado: ruptura de estoque, atrasos, aumento do custo de transporte, reclamações nas redes, cancelamentos e devoluções.</div>
+  <div class="qa"><div class="q">1. Quais falhas de integração entre marketing e logística provocaram o problema?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Marketing lançou a campanha sem avisar ou sem envolver a logística: não houve previsão de demanda para o cenário de sucesso, nem checagem de estoque, de capacidade do CD e das transportadoras. O frete grátis nacional foi prometido sem calcular o custo. Foi a promessa sem a capacidade de cumpri-la.</p></div></details></div>
+  <div class="qa"><div class="q">2. Como o planejamento da cadeia teria evitado ou reduzido o problema?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Planejamento conjunto (S&amp;OP/CPFR) antes da campanha: cenários de demanda (inclusive viralização), estoque reforçado dos itens da promoção, capacidade extra contratada (turnos, temporários, transportadoras de reserva), limite de unidades por cliente ou encerramento automático da oferta ao atingir o estoque, frete grátis só para regiões com custo viável, prazo de entrega realista na página.</p></div></details></div>
+  <div class="qa"><div class="q">3. Que informações deveriam ser compartilhadas antes da campanha?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Itens, descontos, datas e canais da campanha; previsão de vendas por cenário; estoque disponível e em trânsito por item e por CD; lead time de reposição dos fornecedores; capacidade de separação e expedição por dia; capacidade e custo das transportadoras por região; política de trocas e devoluções.</p></div></details></div>
+  <div class="qa"><div class="q">4. Como recuperar a confiança dos consumidores?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Transparência rápida (reconhecer o erro, informar prazos reais de cada pedido), opção de cancelar com reembolso imediato ou manter o pedido com compensação (cupom, frete grátis na próxima compra), atendimento reforçado nas redes, priorizar a entrega dos pedidos atrasados e cumprir o novo prazo. Confiabilidade vale mais que velocidade.</p></div></details></div>
+  <div class="qa"><div class="q">5. Que indicadores acompanhar depois da campanha?</div>
+  <details class="sol"><summary>Ver resposta</summary><div class="sol-in a"><p>Taxa de ruptura, entregas no prazo (OTIF), lead time do pedido, custo de frete por pedido, taxa de cancelamento e de devolução, volume e tempo de resposta das reclamações, NPS ou satisfação, recompra dos clientes da campanha, margem real da campanha (descontado frete e devoluções).</p></div></details></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="aula" id="quiz">
+  <div class="aula-h"><span class="num">?</span><div><h2>Teste rápido</h2><p>Clique na resposta. Serve para checar se a teoria ficou.</p></div></div>
+  <div class="quiz" id="quizBox"></div>
+  <div class="score" id="quizScore"></div>
+  <div class="toolbar" style="margin-top:10px"><button type="button" id="quizReset">Recomeçar o teste</button></div>
+
+  <div class="foot">
+    <p>Fontes: slides "Canais de Distribuição", "Distribuição Física", "Logística e ciclo de vida do produto" e "Estratégias na GCS"; textos "Atualidades 1 e 2 GCS", "Tendências em Marketing, SCM e Log", "Caso e atividade – operadores logísticos", "Estudo de caso 2 – operadores logísticos", "BCG atividade" e "Problema de distribuição física" — Profa. Elisete Santos da Silva Zagheni, Logística III, EMB 5934, UFSC Joinville. NOVAES, A. G. <i>Logística e Gerenciamento da Cadeia de Distribuição</i>, 5ª ed., cap. 4 (canais de distribuição e caso BomFrio). SANTOS, G. P. et al. "A relevância da análise do ciclo de vida do produto para a gestão logística no segmento de moda feminina no Ceará – o caso Colméia Confecções", XVIII Congresso Brasileiro de Custos, 2011. FERREIRA, J. D.; LUDWIG, L.; WAGNER, A.; SCHWARZ, T. "Contribuições para a gestão estratégica de uma empresa de engenharia e construção a partir da utilização do Balanced Scorecard", XLI ENEGEP, 2021.</p>
+    <p><a href="../">← Revisão da P1</a> · <a href="../../">todas as disciplinas</a></p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const fmt=(x,d=2)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,txt)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
+
+/* abrir/fechar resoluções */
+const all=()=>document.querySelectorAll('details.sol');
+$('#abrir').onclick=()=>all().forEach(d=>d.open=true);
+$('#fechar').onclick=()=>all().forEach(d=>d.open=false);
+const abrirHash=()=>{if(!location.hash)return;let e;try{e=document.querySelector(location.hash);}catch(_){return;}if(!e)return;const d=e.matches('details.sol')?e:e.querySelector('details.sol');if(d)d.open=true;};
+addEventListener('hashchange',abrirHash);abrirHash();
+
+/* abas genéricas */
+function tabs(tabsSel,panelSel,data,onSel){
+  const T=$(tabsSel),P=$(panelSel);
+  data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=d.t;b.onclick=()=>sel(i);T.appendChild(b);});
+  function sel(i){[...T.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));P.innerHTML=data[i].h;if(onSel)onSel(i);}
+  sel(0);return sel;
+}
+
+/* ciclo de vida */
+const fases=[
+ {t:'Desenvolvimento',s:'Desenvolv.',x:[40,165],h:'<h4>Desenvolvimento</h4><p>Concepção e planejamento, antes do lançamento. Ainda não há vendas.</p><ul><li><b>Logística de produção:</b> garantir materiais e componentes disponíveis com os melhores preços.</li><li><b>Planejamento:</b> pesquisar e desenhar a cadeia de suprimentos para que a produção seja eficiente e o produto esteja disponível no lançamento.</li></ul>'},
+ {t:'Introdução',x:[165,280],h:'<h4>Introdução</h4><p>Lançamento: foco em conscientização e promoção. Incerteza alta, demanda imprevisível, vendas lentas e lucro baixo ou negativo.</p><ul><li><b>Agilidade e disponibilidade:</b> o produto precisa estar no mercado para criar uma entrada forte.</li><li><b>Estoques mais altos</b> para não faltar, já que a previsão é difícil.</li><li><b>Distribuição</b> concentrada em mercados estratégicos e canais de lançamento.</li><li><b>Custo é secundário</b> em relação à velocidade de colocação no mercado.</li></ul>'},
+ {t:'Crescimento',x:[280,410],h:'<h4>Crescimento</h4><p>Vendas sobem com a aceitação; a concorrência começa a aparecer.</p><ul><li><b>Escalabilidade:</b> a cadeia precisa acompanhar o volume. Eficiência vira prioridade.</li><li><b>Otimizar transporte</b>, rotas e modais para novos mercados, priorizando eficiência sobre velocidade extrema.</li><li><b>Expansão:</b> novos CDs e novas parcerias logísticas para ganhar alcance e capacidade.</li></ul>'},
+ {t:'Maturidade',x:[410,590],h:'<h4>Maturidade</h4><p>Vendas no pico e estabilizadas; concorrência intensa; mercado pode estar saturado.</p><ul><li><b>Eficiência de custos</b> máxima: reduzir custo de transporte, armazenagem e distribuição.</li><li><b>Otimizar estoques</b> para não sobrar nem faltar.</li><li><b>Reabastecimento eficiente</b> do varejo e canais de distribuição mais amplos.</li><li><b>Diferenciação:</b> usar a logística como vantagem (prazos menores, serviço melhor).</li></ul>'},
+ {t:'Declínio',x:[590,740],h:'<h4>Declínio</h4><p>Vendas caem por mudança de preferência, inovação tecnológica ou concorrência.</p><ul><li><b>Logística reversa:</b> retorno para descarte, reciclagem ou reaproveitamento, conforme a regulamentação ambiental.</li><li><b>Reduzir e liquidar o estoque</b> remanescente para minimizar perdas.</li><li><b>Gestão de devoluções</b> eficiente.</li><li><b>Planejar o encerramento</b> da produção e a descontinuação.</li></ul>'}
+];
+const bands=$('#plcBands');
+const rects=fases.map((f,i)=>{const r=el('rect',{x:f.x[0],y:18,width:f.x[1]-f.x[0],height:202,class:'band'});r.addEventListener('click',()=>selFase(i));bands.appendChild(r);bands.appendChild(el('text',{x:(f.x[0]+f.x[1])/2,y:258,'text-anchor':'middle',class:'lab'},f.s||f.t));return r;});
+const selFase=tabs('#plcTabs','#plcPanel',fases,i=>rects.forEach((r,j)=>r.classList.toggle('on',i===j)));
+
+/* BSC */
+tabs('#bscTabs','#bscPanel',[
+ {t:'Financeira',h:'<h4>Perspectiva financeira</h4><p><b>Pergunta:</b> "Para ter sucesso financeiro, como devemos ser vistos pelos acionistas?"</p><p>Rentabilidade, crescimento e geração de valor para os acionistas: lucratividade, retorno sobre investimento, valor econômico agregado. É o <b>resultado</b> das outras três perspectivas. Exemplos de indicador: margem, ROI, custo logístico / receita.</p>'},
+ {t:'Clientes',h:'<h4>Perspectiva dos clientes</h4><p><b>Pergunta:</b> "Para alcançar nossa visão, como devemos ser vistos pelos clientes?"</p><p>Identificar os segmentos de clientes e mercados em que a empresa compete e fidelizá-los. Exemplos de indicador: satisfação, retenção, participação de mercado, entregas no prazo.</p>'},
+ {t:'Processos internos',h:'<h4>Perspectiva dos processos internos</h4><p><b>Pergunta:</b> "Para satisfazer acionistas e clientes, em quais processos devemos ser excelentes?"</p><p>Os processos críticos que entregam a proposta de valor aos clientes e o retorno aos acionistas. Exemplos de indicador: lead time, retrabalho, produtividade, acuracidade de estoque.</p>'},
+ {t:'Aprendizado e crescimento',h:'<h4>Perspectiva de aprendizado e crescimento</h4><p><b>Pergunta:</b> "Para alcançar nossa visão, como sustentar a capacidade de mudar e melhorar?"</p><p>A infraestrutura de longo prazo: <b>pessoas</b> (competências, treinamento), <b>sistemas</b> (informação) e <b>procedimentos</b> (cultura, alinhamento). É a base da cadeia de causa e efeito.</p>'},
+ {t:'Causa e efeito',h:'<h4>A lógica do mapa estratégico</h4><p><b>Aprendizado e crescimento</b> (pessoas treinadas, bons sistemas) → melhora os <b>processos internos</b> → que encantam os <b>clientes</b> → que geram o resultado <b>financeiro</b>.</p><p>Para cada objetivo: <b>meta</b> (quanto), <b>indicador</b> (como medir) e <b>iniciativa</b> (o que fazer). Exemplo logístico: treinar a equipe no WMS → menos erros de separação → mais entregas corretas no prazo → mais recompra e menos custo de devolução.</p>'}
+],null);
+
+/* frota */
+function frota(){
+  const v=id=>parseFloat($(id).value);
+  const N=v('#fN'),q=v('#fq'),nR=v('#fnR'),T=v('#fT'),t=v('#ft');
+  if(!(N>0&&q>0&&nR>0&&T>0&&t>0)){$('#fOut').textContent='Preencha todos os campos com valores positivos.';return;}
+  const m=N/q, rv=nR*T*(t/7), nv=m/rv;
+  $('#fOut').innerHTML=`m = N/q = ${fmt(N,0)}/${fmt(q,0)} = <b class="res">${fmt(m)} zonas</b> (arredonde para cima: ${Math.ceil(m-1e-9)})<br>Roteiros por veículo no período = n<sub>R</sub> × T × t/7 = ${fmt(nR,0)} × ${fmt(T,0)} × ${fmt(t,0)}/7 = ${fmt(rv)}<br>n<sub>v</sub> = ${fmt(m)} / ${fmt(rv)} = ${fmt(nv)} → <b class="res">${Math.ceil(nv-1e-9)} veículo(s)</b>`;
+}
+['#fN','#fq','#fnR','#fT','#ft'].forEach(s=>$(s).addEventListener('input',frota));frota();
+
+/* BCG interativo */
+const prods=[
+ ['Achocolatados',45,45,20,12],['Biscoitos',50,200,100,15],['Farináceos',20,20,2,6],['Iogurtes',150,250,200,7],['Leite em pó',30,60,50,0],
+ ['Leite Longa Vida',20,100,70,14],['Leite tipo C',10,40,25,0],['Sobremesas',8,8,7,5],['Sucos',10,90,40,18]
+].map(([n,s,l,s2,g])=>({n,s,g,r:(s>=l? s/s2 : s/l)}));
+const svg=$('#bcgSvg');
+const X0=70,X1=700,Y0=20,Y1=390, rMin=0.08,rMax=12, gMin=-2,gMax=20;
+const lx=r=>X0+(Math.log(rMax)-Math.log(r))/(Math.log(rMax)-Math.log(rMin))*(X1-X0);
+const ly=g=>Y1-(g-gMin)/(gMax-gMin)*(Y1-Y0);
+const quad=(p,cg,cs)=>p.g>=cg?(p.r>=cs?'st':'qm'):(p.r>=cs?'cow':'dog');
+const QN={st:'Estrela',qm:'Interrogação',cow:'Vaca leiteira',dog:'Abacaxi'};
+const QS={st:'Construir / manter a liderança',qm:'Construir (se promissor) ou abandonar',cow:'Manter (forte) ou colher (fraca)',dog:'Colher ou abandonar'};
+let selP=null;
+const LS={'Biscoitos':'up','Leite Longa Vida':'left','Leite em pó':'up','Leite tipo C':'right'};
+function drawBCG(){
+  const cg=parseFloat($('#cg').value),cs=parseFloat($('#cs').value);
+  $('#cgv').textContent=fmt(cg,1).replace(',0','')+'%';$('#csv').textContent=fmt(cs,2);
+  svg.innerHTML='';
+  const xc=lx(cs),yc=ly(cg);
+  svg.appendChild(el('rect',{x:X0,y:Y0,width:xc-X0,height:yc-Y0,class:'q-st'}));
+  svg.appendChild(el('rect',{x:xc,y:Y0,width:X1-xc,height:yc-Y0,class:'q-qm'}));
+  svg.appendChild(el('rect',{x:X0,y:yc,width:xc-X0,height:Y1-yc,class:'q-cow'}));
+  svg.appendChild(el('rect',{x:xc,y:yc,width:X1-xc,height:Y1-yc,class:'q-dog'}));
+  svg.appendChild(el('rect',{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,class:'frame'}));
+  svg.appendChild(el('text',{x:X0+8,y:Y0+18,class:'qlab st'},'★ Estrela'));
+  svg.appendChild(el('text',{x:X1-8,y:Y0+18,'text-anchor':'end',class:'qlab qm'},'? Interrogação'));
+  svg.appendChild(el('text',{x:X0+8,y:Y1-8,class:'qlab cow'},'$ Vaca leiteira'));
+  svg.appendChild(el('text',{x:X1-8,y:Y1-8,'text-anchor':'end',class:'qlab dog'},'✕ Abacaxi'));
+  svg.appendChild(el('line',{x1:xc,y1:Y0,x2:xc,y2:Y1,class:'grid'}));
+  svg.appendChild(el('line',{x1:X0,y1:yc,x2:X1,y2:yc,class:'grid'}));
+  [[0.1,'0,1'],[0.25,'0,25'],[0.5,'0,5'],[1,'1'],[2,'2'],[5,'5'],[10,'10']].forEach(([v,s])=>svg.appendChild(el('text',{x:lx(v),y:Y1+16,'text-anchor':'middle',class:'tick'},s)));
+  [0,5,10,15,20].forEach(v=>svg.appendChild(el('text',{x:X0-8,y:ly(v)+4,'text-anchor':'end',class:'tick'},v+'%')));
+  svg.appendChild(el('text',{x:(X0+X1)/2,y:Y1+40,'text-anchor':'middle',class:'axt'},'← participação relativa de mercado (log) — alta à esquerda'));
+  const yl=el('text',{x:18,y:(Y0+Y1)/2,'text-anchor':'middle',class:'axt',transform:`rotate(-90 18 ${(Y0+Y1)/2})`},'crescimento do mercado');svg.appendChild(yl);
+  [...prods].sort((a,b)=>b.s-a.s).forEach(p=>{
+    const cx=lx(p.r),cy=ly(p.g),rad=6+Math.sqrt(p.s)*1.9;
+    const c=el('circle',{cx,cy,r:rad,class:'b'+(selP===p?' sel':''),tabindex:0,role:'button','aria-label':p.n});
+    c.addEventListener('click',()=>{selP=p;drawBCG();});
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selP=p;drawBCG();}});
+    svg.appendChild(c);
+    const side=LS[p.n]||(cx<X1-120?'right':'left');
+    const tx=side==='right'?cx+rad+4:side==='left'?cx-rad-4:cx, ty=side==='up'?cy-rad-5:cy+4;
+    svg.appendChild(el('text',{x:tx,y:ty,'text-anchor':side==='right'?'start':side==='left'?'end':'middle',class:'bl'},p.n));
+  });
+  if(selP){const q=quad(selP,cg,cs);
+    $('#bcgOut').innerHTML=`<b>${selP.n}</b> · vendas R$${fmt(selP.s,0)} mi · PRM = ${fmt(selP.r)} · crescimento ${selP.g}% → <span class="chip ${q}">${QN[q]}</span> · estratégia típica: ${QS[q]}.`;}
+  const counts={};prods.forEach(p=>{const q=quad(p,cg,cs);(counts[q]=counts[q]||[]).push(p.n);});
+  svg.setAttribute('aria-label','Matriz BCG: '+Object.keys(QN).map(k=>QN[k]+': '+(counts[k]||['nenhum']).join(', ')).join('; '));
+}
+$('#cg').addEventListener('input',drawBCG);$('#cs').addEventListener('input',drawBCG);drawBCG();
+
+/* ponderação */
+const crit=[
+ {n:'Custo mensal',w:30,v:[1000,1100,1050],min:true,u:'R$ mil'},
+ {n:'Nível de serviço',w:30,v:[95,98,96],u:'%'},
+ {n:'Integração ERP',w:15,v:[7,9,8],u:'0–10'},
+ {n:'Capacidade',w:10,v:[7000,8000,6500],u:'m²'},
+ {n:'Prazo de implantação',w:5,v:[3,6,4],min:true,u:'meses'},
+ {n:'Experiência',w:10,v:[4,7,5],u:'anos'}
+];
+const ops=['Alfa','Beta','Gama'];
+const pc=$('#pondCtrls');
+crit.forEach((c,i)=>{const l=document.createElement('label');l.innerHTML=`${c.n}: <b id="pw${i}">${c.w}</b><input type="range" min="0" max="100" step="5" value="${c.w}" id="pr${i}">`;pc.appendChild(l);l.querySelector('input').addEventListener('input',e=>{c.w=+e.target.value;$('#pw'+i).textContent=c.w;pond();});});
+function pond(){
+  const S=crit.reduce((a,c)=>a+c.w,0);
+  if(S===0){$('#pondOut').textContent='Dê peso a pelo menos um critério.';return;}
+  const tot=[0,0,0];
+  let h='<tr><th>Critério</th><th class="num">Peso</th>'+ops.map(o=>`<th class="num">${o}</th>`).join('')+'</tr>';
+  crit.forEach(c=>{const mx=Math.max(...c.v),mn=Math.min(...c.v);const nv=c.v.map(x=>c.min?mn/x:x/mx);const w=c.w/S;nv.forEach((x,j)=>tot[j]+=w*x);
+    h+=`<tr><td>${c.n} <span style="color:var(--muted);font-size:13px">(${c.min?'menor é melhor':'maior é melhor'})</span></td><td class="num">${fmt(w*100,1)}%</td>`+nv.map(x=>`<td class="num">${fmt(x,3)}</td>`).join('')+'</tr>';});
+  const best=tot.indexOf(Math.max(...tot));
+  h+='<tr class="win"><td>IDP</td><td class="num">100%</td>'+tot.map((x,j)=>`<td class="num">${j===best?'<b>':''}${fmt(x,3)}${j===best?'</b>':''}</td>`).join('')+'</tr>';
+  $('#pondTbl').innerHTML=h;
+  $('#pondOut').innerHTML=`Com esses pesos, o operador escolhido é <b class="res">OL ${ops[best]}</b> (IDP ${fmt(tot[best],3)}). Notas normalizadas: maior é melhor → valor/máximo; menor é melhor → mínimo/valor.`;
+}
+pond();
+
+/* quiz */
+const Q=[
+ {p:'A Zara leva novos modelos às lojas em poucas semanas, com lotes pequenos e resposta rápida às tendências. Que estratégia de GCS é essa?',o:['Lean','Ágil','Circular','Resiliente'],a:1,f:'Ágil: adaptabilidade e resposta rápida a mudanças de demanda. (A Zara também aparece como exemplo de princípios lean de fluxo puxado, mas o exemplo do slide é de estratégia ágil.)'},
+ {p:'Farmacêuticas aumentaram estoque de segurança e diversificaram fornecedores na pandemia. Estratégia?',o:['Colaborativa','Orientada pela demanda','Resiliente','Digital'],a:2,f:'Resiliente: estoque de segurança, multisourcing e diversificação geográfica para resistir a interrupções.'},
+ {p:'A IKEA recompra móveis usados para revender ou reciclar. Estratégia?',o:['Circular','Lean','Ágil','Colaborativa'],a:0,f:'Circular: ciclo fechado com reuso, reforma e reciclagem.'},
+ {p:'A P&G compartilha previsões de demanda com fornecedores para reduzir prazos. Estratégia?',o:['Digital','Colaborativa','Resiliente','Lean'],a:1,f:'Colaborativa: troca de informação e planejamento conjunto entre os elos.'},
+ {p:'Empresa que contrata uma transportadora só para fazer os fretes, sem outros serviços.',o:['1PL','2PL','3PL','4PL'],a:1,f:'2PL: prestador de serviço pontual (só transporte ou só armazenagem).'},
+ {p:'Empresa que coordena vários operadores 3PL e gerencia toda a cadeia do cliente, sem necessariamente ter ativos.',o:['2PL','3PL','4PL','5PL'],a:2,f:'4PL: integrador/gestor da cadeia.'},
+ {p:'Produto com baixa participação num mercado que cresce muito.',o:['Estrela','Vaca leiteira','Interrogação','Abacaxi'],a:2,f:'Ponto de interrogação: pode virar estrela ou abacaxi; exige investimento e tem risco.'},
+ {p:'Na fase de maturidade do ciclo de vida, a prioridade logística é…',o:['Agilidade a qualquer custo','Eficiência de custos','Logística reversa','Planejar a cadeia'],a:1,f:'Maturidade: concorrência intensa, foco em eficiência máxima e redução de custos (e diferenciação pelo serviço).'},
+ {p:'Rolex vendido por um único revendedor autorizado por região. Amplitude do canal?',o:['Intensiva','Seletiva','Exclusiva','Nível zero'],a:2,f:'Exclusiva (amplitude unitária): produtos especiais.'},
+ {p:'Fabricante → atacadista → varejista → consumidor. Comprimento do canal?',o:['Nível zero','Nível 1','Nível 2','Nível 3'],a:2,f:'Nível 2: dois intermediários (atacadista e varejista).'},
+ {p:'No BSC, a perspectiva que trata de pessoas, sistemas de informação e procedimentos é…',o:['Financeira','Clientes','Processos internos','Aprendizado e crescimento'],a:3,f:'Aprendizado e crescimento: a base da cadeia de causa e efeito.'},
+ {p:'Fator que influencia a distribuição "um para um" mas não está na lista do "um para muitos":',o:['Densidade da carga','Disponibilidade de carga de retorno','Valor unitário','Fragilidade'],a:1,f:'Carga de retorno é exclusiva do "um para um". Zonas, tempo de parada e frequência são exclusivos do "um para muitos".'}
+];
+function buildQuiz(){
+  const box=$('#quizBox');box.innerHTML='';let ok=0,done=0;
+  const upd=()=>{$('#quizScore').textContent=done?`${ok} de ${done} certas (de ${Q.length} perguntas)`:'';};
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qz';
+    d.innerHTML=`<p><b>${i+1}.</b> ${q.p}</p><div class="opts"></div><div class="fb">${q.f}</div>`;
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{
+      if(d.classList.contains('done'))return;d.classList.add('done');done++;if(j===q.a)ok++;
+      o.children[q.a].classList.add('right');if(j!==q.a)b.classList.add('wrong');upd();};o.appendChild(b);});
+    box.appendChild(d);
+  });upd();
+}
+$('#quizReset').onclick=buildQuiz;buildQuiz();
+})();
+</script>
+</body>
+</html>
